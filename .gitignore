@@ -1,0 +1,21 @@
+# Downloaded release images and anything built from them
+/images/
+*.srec
+vmlinux*.bin
+kernel_block.bin
+opt_image.bin
+
+# Per-unit material created during an install — NEVER commit these
+/set_*/
+nand_*stock.bin
+nand_*.bin
+
+# Serial bridge runtime leftovers
+scripts/serial/bridge-rx.log
+scripts/serial/bridge-tx.bin
+scripts/serial/bridge-stop.flag
+scripts/serial/*.log
+
+# misc
+__pycache__/
+*.pyc

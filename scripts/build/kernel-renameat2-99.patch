@@ -1,0 +1,133 @@
+# renameat2/renameat syscall backport for 2.6.12 MIPS o32 (kernel #99)
+# Fixes uClibc-ng rename() (emits renameat2 = o32 syscall 4351) returning ENOSYS.
+# Files: fs/namei.c, arch/mips/kernel/scall32-o32.S, include/asm-mips/unistd.h
+
+--- fs/namei.c.pre_rename	2026-12-12 10:32:58.068551320 -0500
++++ fs/namei.c	2026-12-12 10:32:58.093422220 -0500
+@@ -2310,6 +2310,32 @@
+ 	return error;
+ }
+ 
++/*
++ * renameat()/renameat2() backport for modern uClibc-ng userland on 2.6.12.
++ * uClibc-ng implements rename() via the renameat2 syscall (o32 #4351), absent
++ * from this kernel.  These thin wrappers forward the AT_FDCWD / flags==0 case
++ * (all that glibc/uClibc rename() ever emits) to the existing sys_rename().
++ */
++#ifndef AT_FDCWD
++#define AT_FDCWD (-100)
++#endif
++asmlinkage long sys_renameat(int olddfd, const char __user *oldname,
++			     int newdfd, const char __user *newname)
++{
++	if (olddfd != AT_FDCWD || newdfd != AT_FDCWD)
++		return -EINVAL;
++	return sys_rename(oldname, newname);
++}
++
++asmlinkage long sys_renameat2(int olddfd, const char __user *oldname,
++			      int newdfd, const char __user *newname,
++			      unsigned int flags)
++{
++	if (flags)
++		return -EINVAL;
++	return sys_renameat(olddfd, oldname, newdfd, newname);
++}
++
+ int vfs_readlink(struct dentry *dentry, char __user *buffer, int buflen, const char *link)
+ {
+ 	int len;
+--- arch/mips/kernel/scall32-o32.S.pre_rename	2026-12-12 10:32:58.071070720 -0500
++++ arch/mips/kernel/scall32-o32.S	2026-12-12 10:32:58.093569620 -0500
+@@ -625,6 +625,74 @@
+ 	sys	sys_request_key		4
+ 	sys	sys_keyctl		5
+ 	sys	sys_set_thread_area	1
++	sys	sys_ni_syscall		0	/* 4284 */
++	sys	sys_ni_syscall		0	/* 4285 */
++	sys	sys_ni_syscall		0	/* 4286 */
++	sys	sys_ni_syscall		0	/* 4287 */
++	sys	sys_ni_syscall		0	/* 4288 */
++	sys	sys_ni_syscall		0	/* 4289 */
++	sys	sys_ni_syscall		0	/* 4290 */
++	sys	sys_ni_syscall		0	/* 4291 */
++	sys	sys_ni_syscall		0	/* 4292 */
++	sys	sys_ni_syscall		0	/* 4293 */
++	sys	sys_ni_syscall		0	/* 4294 */
++	sys	sys_renameat		4	/* 4295 */
++	sys	sys_ni_syscall		0	/* 4296 */
++	sys	sys_ni_syscall		0	/* 4297 */
++	sys	sys_ni_syscall		0	/* 4298 */
++	sys	sys_ni_syscall		0	/* 4299 */
++	sys	sys_ni_syscall		0	/* 4300 */
++	sys	sys_ni_syscall		0	/* 4301 */
++	sys	sys_ni_syscall		0	/* 4302 */
++	sys	sys_ni_syscall		0	/* 4303 */
++	sys	sys_ni_syscall		0	/* 4304 */
++	sys	sys_ni_syscall		0	/* 4305 */
++	sys	sys_ni_syscall		0	/* 4306 */
++	sys	sys_ni_syscall		0	/* 4307 */
++	sys	sys_ni_syscall		0	/* 4308 */
++	sys	sys_ni_syscall		0	/* 4309 */
++	sys	sys_ni_syscall		0	/* 4310 */
++	sys	sys_ni_syscall		0	/* 4311 */
++	sys	sys_ni_syscall		0	/* 4312 */
++	sys	sys_ni_syscall		0	/* 4313 */
++	sys	sys_ni_syscall		0	/* 4314 */
++	sys	sys_ni_syscall		0	/* 4315 */
++	sys	sys_ni_syscall		0	/* 4316 */
++	sys	sys_ni_syscall		0	/* 4317 */
++	sys	sys_ni_syscall		0	/* 4318 */
++	sys	sys_ni_syscall		0	/* 4319 */
++	sys	sys_ni_syscall		0	/* 4320 */
++	sys	sys_ni_syscall		0	/* 4321 */
++	sys	sys_ni_syscall		0	/* 4322 */
++	sys	sys_ni_syscall		0	/* 4323 */
++	sys	sys_ni_syscall		0	/* 4324 */
++	sys	sys_ni_syscall		0	/* 4325 */
++	sys	sys_ni_syscall		0	/* 4326 */
++	sys	sys_ni_syscall		0	/* 4327 */
++	sys	sys_ni_syscall		0	/* 4328 */
++	sys	sys_ni_syscall		0	/* 4329 */
++	sys	sys_ni_syscall		0	/* 4330 */
++	sys	sys_ni_syscall		0	/* 4331 */
++	sys	sys_ni_syscall		0	/* 4332 */
++	sys	sys_ni_syscall		0	/* 4333 */
++	sys	sys_ni_syscall		0	/* 4334 */
++	sys	sys_ni_syscall		0	/* 4335 */
++	sys	sys_ni_syscall		0	/* 4336 */
++	sys	sys_ni_syscall		0	/* 4337 */
++	sys	sys_ni_syscall		0	/* 4338 */
++	sys	sys_ni_syscall		0	/* 4339 */
++	sys	sys_ni_syscall		0	/* 4340 */
++	sys	sys_ni_syscall		0	/* 4341 */
++	sys	sys_ni_syscall		0	/* 4342 */
++	sys	sys_ni_syscall		0	/* 4343 */
++	sys	sys_ni_syscall		0	/* 4344 */
++	sys	sys_ni_syscall		0	/* 4345 */
++	sys	sys_ni_syscall		0	/* 4346 */
++	sys	sys_ni_syscall		0	/* 4347 */
++	sys	sys_ni_syscall		0	/* 4348 */
++	sys	sys_ni_syscall		0	/* 4349 */
++	sys	sys_ni_syscall		0	/* 4350 */
++	sys	sys_renameat2		5	/* 4351 */
+ 
+ 	.endm
+ 
+--- include/asm-mips/unistd.h.pre_rename	2026-12-12 10:32:58.074012420 -0500
++++ include/asm-mips/unistd.h	2026-12-12 10:32:58.093883820 -0500
+@@ -308,12 +308,12 @@
+ /*
+  * Offset of the last Linux o32 flavoured syscall
+  */
+-#define __NR_Linux_syscalls		283
++#define __NR_Linux_syscalls		351
+ 
+ #endif /* _MIPS_SIM == _MIPS_SIM_ABI32 */
+ 
+ #define __NR_O32_Linux			4000
+-#define __NR_O32_Linux_syscalls		283
++#define __NR_O32_Linux_syscalls		351
+ 
+ #if _MIPS_SIM == _MIPS_SIM_ABI64
+ 

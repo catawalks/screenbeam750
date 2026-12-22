@@ -1,0 +1,11 @@
+--- arch/mips/mm/init.c.orig-106	2026-12-13 07:56:39.309711931 -0500
++++ arch/mips/mm/init.c	2026-12-13 07:56:39.310067759 -0500
+@@ -44,7 +44,7 @@
+ #elif CONFIG_REALTEK_CPU_JUPITER
+ #define DMA_ZONE_SIZE_C		16
+ 
+-#define MARS_ZONE_LIMIT		208
++#define MARS_ZONE_LIMIT		240	/* SB106: was 208 */
+ #else
+ #define DMA_ZONE_SIZE_C		64
+ #endif

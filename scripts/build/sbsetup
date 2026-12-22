@@ -1,0 +1,244 @@
+#!/bin/sh
+# sbsetup - first-boot setup on the HDMI screen with a USB keyboard (golden image).
+# A unit installed from the golden image has no Wi-Fi network, no web password and no SSH access
+# stored. This asks for them on the TV, saves them in /opt/wifi (device-only) and brings the web
+# interface up. Nothing is preset: until a password has been chosen, neither the web interface nor
+# SSH accepts a login.
+#   sbsetup needed   exit 0 when setup still has to run (no stored network, or no password)
+#   sbsetup auto     what init runs on tty1: the setup when needed, then the dashboard or a shell
+#   sbsetup run      run the setup now (also: change Wi-Fi/password later from the HDMI shell)
+# Test: SBSETUP_TEST=<dir> keeps every file it would write under <dir> and leaves the live web
+# login, root password and stored networks alone (the Wi-Fi join itself is still real).
+PATH=/opt/bin:/opt/modernbusybox/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+T=$SBSETUP_TEST
+NET=${T:-/opt/wifi}/networks
+DONE=${T:-/tmp}/.sbsetup.done
+IF=$(ls /sys/class/net 2>/dev/null | grep -E '^wlan' | head -1); [ -n "$IF" ] || IF=wlan0
+TAB=$(printf '\t')
+
+optrw() { [ -n "$T" ] || grep -q ' /opt yaffs2 ' /proc/mounts 2>/dev/null; }
+cfgget() { if [ -n "$T" ]; then sed -n "s/^$1=//p" "$T/sbcfg" 2>/dev/null | head -1; else /usr/sbin/sbcfg get "$1" 2>/dev/null; fi; }
+cfgset() { if [ -n "$T" ]; then echo "$1=$2" >> "$T/sbcfg"; else /usr/sbin/sbcfg set "$1" "$2"; fi; }
+has_net() { [ -f "$NET" ] && grep -q "^[^#$TAB]" "$NET" 2>/dev/null && return 0; [ -z "$T" ] && [ -f /etc/wifi.conf ]; }
+has_pass() { [ -n "$(cfgget WEBHASH)" ]; }
+needed() {
+  [ -f "$DONE" ] && return 1
+  optrw || { img_there && return 0; }       # no /opt yet, but the system files are waiting on NAND
+  has_net || return 0
+  optrw && ! has_pass && return 0
+  return 1
+}
+myip() { ifconfig $IF 2>/dev/null | sed -n 's/.*inet addr:\([0-9.]*\).*/\1/p'; }
+wc_() { wpa_cli -i $IF "$@" 2>/dev/null; }
+line() { echo "------------------------------------------------------------------------"; }
+head_() { clear 2>/dev/null; echo; echo "  ScreenBeam custom system - setup"; line; echo; }
+ask() { printf '%s' "$1"; read -r ANS || ANS=; }
+
+scan() {          # -> /tmp/.sbsetup.scan : "signal<TAB>sec<TAB>ssid", strongest first, one line per name
+  pidof wpa_supplicant >/dev/null 2>&1 || {
+    ifconfig $IF up 2>/dev/null
+    [ -f /etc/wpa_supplicant.conf ] || printf 'ctrl_interface=/var/run/wpa_supplicant\nupdate_config=1\n' > /etc/wpa_supplicant.conf
+    wpa_supplicant -B -Dwext -i$IF -c /etc/wpa_supplicant.conf 2>/dev/null; sleep 2
+  }
+  wc_ scan >/dev/null; sleep 4
+  wc_ scan_results | awk -F'\t' 'NR>1 && $5!="" { sec="open"; if ($4 ~ /WPA/) sec="password"; else if ($4 ~ /WEP/) sec="WEP (not supported)";
+      print $3 "\t" sec "\t" $5 }' | sort -t"$TAB" -k1,1nr | awk -F'\t' '!seen[$3]++' | head -24 > /tmp/.sbsetup.scan
+}
+
+join() {          # join SSID KEY SEC(open|psk) ; 0 = associated
+  S=$1; K=$2; SEC=$3
+  ID=$(wc_ add_network | tail -1)
+  case "$ID" in ''|*[!0-9]*) echo "  Wi-Fi is not ready (no answer from the radio)."; return 1 ;; esac
+  wc_ set_network $ID ssid "\"$S\"" >/dev/null
+  wc_ set_network $ID scan_ssid 1 >/dev/null
+  if [ "$SEC" = open ]; then wc_ set_network $ID key_mgmt NONE >/dev/null
+  elif [ ${#K} -eq 64 ] && [ -z "$(printf %s "$K" | tr -d 0-9a-fA-F)" ]; then wc_ set_network $ID psk "$K" >/dev/null
+  else wc_ set_network $ID psk "\"$K\"" >/dev/null; fi
+  wc_ enable_network $ID >/dev/null
+  printf '  Connecting to %s ' "$S"
+  i=0
+  while [ $i -lt 30 ]; do
+    ST=$(wc_ status)
+    if echo "$ST" | grep -q '^wpa_state=COMPLETED' && [ "$(echo "$ST" | sed -n 's/^ssid=//p')" = "$S" ]; then echo " connected."; return 0; fi
+    printf '.'; sleep 1; i=$((i + 1))
+  done
+  echo " failed."
+  wc_ remove_network $ID >/dev/null
+  return 1
+}
+
+store() {         # store SSID KEY SEC : remember the network (the derived key when openssl is there)
+  S=$1; K=$2; SEC=$3
+  optrw || { echo "  (No storage is mounted, so this network is only kept until the next restart.)"; return 0; }
+  mkdir -p "$(dirname "$NET")"; touch "$NET"
+  grep -v "^$S$TAB" "$NET" > "$NET.tmp" 2>/dev/null; mv "$NET.tmp" "$NET"
+  if [ "$SEC" = open ]; then printf '%s\tnone\topen\n' "$S" >> "$NET"
+  else
+    if [ ${#K} -ne 64 ] && command -v openssl >/dev/null 2>&1; then
+      P=$(openssl kdf -keylen 32 -kdfopt digest:SHA1 -kdfopt "pass:$K" -kdfopt "salt:$S" -kdfopt iter:4096 PBKDF2 2>/dev/null | tr -d ':' | tr 'A-Z' 'a-z')
+      [ ${#P} -eq 64 ] && K=$P
+    fi
+    printf '%s\t%s\tpsk\n' "$S" "$K" >> "$NET"
+  fi
+  chmod 600 "$NET"; sync
+}
+
+# The installer leaves the /opt archive on NAND in the (still unused) "mc" partition, block 256:
+# one 2 KB page "SBGOLDENOPT1\n<bytes>\n<sha1>\n", then the .tar.gz. On the first boot there is no
+# /opt yet; this step builds it on the "data" partition with the scripts that are inside the archive
+# (opt_rebuild.sh, y_migrate.sh, y_verify.sh), then restarts. It needs no network and no PC.
+IMGBLK=256
+img_read() {      # img_read <first page> <pages> : pages of the archive area (test: from a file)
+  if [ -n "$T" ]; then dd if="$T/opt_image.bin" bs=2048 skip=$1 count=$2 2>/dev/null
+  else [ -b /dev/nand0 ] || mknod /dev/nand0 b 31 0; dd if=/dev/nand0 bs=2048 skip=$((IMGBLK * 64 + $1)) count=$2 2>/dev/null; fi
+}
+img_there() { [ "$(img_read 0 1 | head -1)" = SBGOLDENOPT1 ]; }
+install_step() {
+  LEN=$(img_read 0 1 | sed -n 2p); SHA=$(img_read 0 1 | sed -n 3p)
+  case "$LEN" in ''|*[!0-9]*) return 1 ;; esac
+  head_
+  echo "  First start: the system files are on this unit but its storage is not set up yet."
+  echo
+  echo "  Setting it up ERASES the storage area of the flash chip. Anything an earlier system kept"
+  echo "  there is lost for good - on a unit that came from the original firmware this includes the"
+  echo "  original system files. It takes about five minutes; do not unplug the unit meanwhile."
+  echo
+  echo "  Type  install  and press Enter to go on, or just Enter to leave everything as it is."
+  echo
+  ask "  > "
+  [ "$ANS" = install ] || return 1
+  echo; echo "  Reading the system files ..."
+  img_read 1 $(( (LEN + 2047) / 2048 )) | head -c $LEN > /tmp/opt-golden.tgz
+  [ "$(sha1sum /tmp/opt-golden.tgz | cut -d' ' -f1)" = "$SHA" ] || { echo "  The stored files are damaged (checksum). Nothing was changed."; rm -f /tmp/opt-golden.tgz; ask "  Press Enter. "; return 1; }
+  rm -rf /tmp/.inst; mkdir -p /tmp/.inst
+  tar xzf /tmp/opt-golden.tgz -C /tmp/.inst opt/sbstore2/install 2>/dev/null
+  I=/tmp/.inst/opt/sbstore2/install
+  [ -f $I/opt_rebuild.sh ] && [ -f $I/y_migrate.sh ] && [ -f $I/y_verify.sh ] || { echo "  The install scripts are missing from the stored files. Nothing was changed."; ask "  Press Enter. "; return 1; }
+  if [ -n "$T" ]; then echo "  (test: stopping before anything is erased)"; rm -rf /tmp/.inst /tmp/opt-golden.tgz; : > "$T/.install.reached"; return 0; fi
+  cp $I/y_migrate.sh $I/y_verify.sh /tmp/
+  echo "  Setting up the storage ..."; echo
+  sh $I/opt_rebuild.sh /tmp/opt-golden.tgz "$SHA" 2>&1 | tee /tmp/sbsetup-install.log | sed 's/^/    /'
+  if grep -q '^REPARTITION-OK' /tmp/sbsetup-install.log; then
+    echo; echo "  Done. Restarting ..."; sync; sleep 3; reboot; sleep 60
+  fi
+  echo; echo "  It did not finish. The log is /tmp/sbsetup-install.log."
+  ask "  Press Enter. "; return 1
+}
+
+wifi_step() {
+  while :; do
+    head_
+    echo "  Step 1 of 2: Wi-Fi"; echo
+    echo "  Looking for networks ..."
+    scan
+    head_
+    echo "  Step 1 of 2: Wi-Fi"; echo
+    if [ -s /tmp/.sbsetup.scan ]; then
+      printf '        %-34s %6s\n' 'network' 'signal'
+      n=0
+      while IFS="$TAB" read -r sig sec ssid; do n=$((n + 1)); printf '   %2d)  %-34s %5s   %s\n' $n "$ssid" "$sig" "$sec"; done < /tmp/.sbsetup.scan
+    else
+      echo "  No networks found."
+    fi
+    echo
+    echo "  Type a number and press Enter to pick a network."
+    echo "  r = look again    h = a hidden network (type its name)    s = skip Wi-Fi for now"
+    echo
+    ask "  > "
+    case "$ANS" in
+      s|S) return 1 ;;
+      r|R|'') continue ;;
+      h|H) ask "  Network name: "; S=$ANS; [ -n "$S" ] || continue
+           ask "  Does it need a password? (y/n) "; case "$ANS" in n|N) SEC=open ;; *) SEC=psk ;; esac ;;
+      *[!0-9]*) continue ;;
+      *) L=$(sed -n "${ANS}p" /tmp/.sbsetup.scan); [ -n "$L" ] || continue
+         S=${L##*$TAB}; SEC=${L#*$TAB}; SEC=${SEC%%$TAB*}
+         case "$SEC" in open) SEC=open ;; password) SEC=psk ;; *) echo "  This kind of network is not supported."; sleep 3; continue ;; esac ;;
+    esac
+    case "$S" in *\"*|*"$TAB"*) echo "  Names with a quote mark cannot be used here."; sleep 3; continue ;; esac
+    K=none
+    if [ "$SEC" = psk ]; then
+      echo; echo "  Password for $S (it is shown while you type):"
+      ask "  > "; K=$ANS
+      [ ${#K} -ge 8 ] || { echo "  A Wi-Fi password has at least 8 characters."; sleep 3; continue; }
+    fi
+    echo
+    if join "$S" "$K" "$SEC"; then
+      store "$S" "$K" "$SEC"
+      pidof udhcpc >/dev/null 2>&1 || /sbin/udhcpc -b -i $IF -s /usr/share/udhcpc/default.script >/dev/null 2>&1 &
+      printf '  Getting an address '
+      i=0; while [ $i -lt 20 ] && [ -z "$(myip)" ]; do printf '.'; sleep 1; i=$((i + 1)); done
+      if [ -n "$(myip)" ]; then echo " $(myip)"; else echo " none yet (the network gave no address)."; fi
+      sleep 2
+      return 0
+    fi
+    echo "  Could not connect. Check the password and try again."
+    ask "  Press Enter. "
+  done
+}
+
+pass_step() {
+  optrw || return 0
+  while :; do
+    head_
+    echo "  Step 2 of 2: password"; echo
+    echo "  Choose the password for this unit. It is used for the web interface (user: admin)"
+    echo "  and for SSH (user: root). At least 8 characters. It is shown while you type."
+    echo
+    ask "  New password: "; P1=$ANS
+    [ ${#P1} -ge 8 ] || { echo "  Too short."; sleep 2; continue; }
+    ask "  Once more:    "; [ "$ANS" = "$P1" ] || { echo "  The two do not match."; sleep 2; continue; }
+    H=$(printf '%s' "$P1" | cryptpw -m md5 2>/dev/null)
+    case "$H" in '$1$'*) ;; *) echo "  Could not store the password."; sleep 3; return 1 ;; esac
+    cfgset WEBUSER admin; cfgset WEBHASH "$H"
+    P1=; ANS=
+    if [ -z "$T" ]; then
+      printf '/:admin:%s\n' "$H" > /www/httpd.conf
+      awk -F: -v h="$H" 'BEGIN{OFS=":"} $1=="root"{$2=h} {print}' /etc/passwd > /etc/passwd.new && cat /etc/passwd.new > /etc/passwd; rm -f /etc/passwd.new
+      if pidof httpd >/dev/null 2>&1; then
+        for p in $(pidof httpd); do [ "$(cut -d' ' -f4 /proc/$p/stat 2>/dev/null)" = 1 ] && kill -HUP $p 2>/dev/null; done
+      else
+        [ -d /opt/www ] && cp -a /opt/www/. /www/ 2>/dev/null
+        /usr/sbin/httpd -h /www -p 80 -c /www/httpd.conf 2>/dev/null
+      fi
+    fi
+    return 0
+  done
+}
+
+run() {
+  # the dashboard may have left the screen in graphics mode, where text is not drawn
+  [ -x /opt/bin/kdtext ] && /opt/bin/kdtext 2>/dev/null
+  if ! optrw && img_there; then install_step; fi
+  if [ "$1" = force ] || ! has_net; then wifi_step; fi
+  if [ "$1" = force ] || ! has_pass; then pass_step; fi
+  : > "$DONE"
+  head_
+  IP=$(myip)
+  if [ -n "$IP" ]; then
+    echo "  Setup is finished."; echo
+    if has_pass; then
+      echo "  Web interface:   http://$IP/     user admin"
+      echo "  SSH:             root@$IP        same password"
+    else
+      echo "  This unit has address $IP."
+    fi
+  else
+    echo "  No Wi-Fi yet. Run  sbsetup run  from this screen to try again."
+  fi
+  echo
+  ask "  Press Enter to continue. "
+}
+
+case "$1" in
+  needed) needed ;;
+  run)    run force ;;
+  auto)
+    if needed; then run; fi
+    # hand the screen to the dashboard: "enable" rewrites the tty1 line in inittab, so leaving here
+    # makes init start it; without the dashboard package this screen is a root shell
+    if [ -x /opt/sbdash/bin/sbdash ] && /opt/sbdash/bin/sbdash enable >/dev/null 2>&1; then sleep 2; exit 0; fi
+    exec /bin/sh -l ;;
+  *) echo "usage: sbsetup needed | auto | run" >&2; exit 2 ;;
+esac

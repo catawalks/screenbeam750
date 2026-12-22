@@ -1,0 +1,90 @@
+--- mm/pageremap.c.orig-104	2026-12-12 23:07:55.177028526 -0500
++++ mm/pageremap.c	2026-12-12 23:14:04.928210656 -0500
+@@ -571,11 +571,10 @@
+ 		goto radixfail;
+ 
+ 	if (PageAnon(page) && !PageSwapCache(page)) {
+-		while (!add_to_swap(page, 1)) {
+-			printk("remap: reinitialize swap area...\n");
+-			sys_swapoff((char *)dvr_swap_file);
+-			sys_swapon((char *)dvr_swap_file, 0);
+-		}
++		/* SB104b: no remap swap file on our system -> this page cannot be moved; fail it so
++		 * the caller sets the block aside (was: swapoff/swapon and retry forever) */
++		if (!add_to_swap(page, 1))
++			goto radixfail;
+ 	}
+ 
+ 	mapping = page_mapping(page);
+@@ -956,16 +955,47 @@
+ 		page = zone->zone_mem_map;
+ 	} else if (order < MAX_ORDER) {
+ 		// remap only the region we need...
++		/* SB104: a block that contains pages which cannot be migrated (ramfs/tmpfs/kernel
++		 * pages on our RAM-rooted system) used to be retried forever. Set such a block aside
++		 * and take the next one from the pool; give the set-aside blocks back afterwards. */
++		struct page *sb_skip[16];
++		int sb_nskip = 0, sb_tries, sb_k;
++sb_again:
+ 		page = alloc_dvrbp_memory(order);
+-		if (page == NULL)
++		if (page == NULL) {
++			for (sb_k = 0; sb_k < sb_nskip; sb_k++)
++				free_dvrbp_memory(sb_skip[sb_k], order);
++			if (sb_nskip)
++				printk("remap: no usable block of order %d (%d blocks hold unmovable pages)\n", order, sb_nskip);
+ 			return NULL;
++		}
+ 		dvr_reserved_start = page;
+ 		dvr_reserved_count = 1 << order;
++		sb_tries = 0;
+ retry:
+ 		while (remap_DVR_region(page, 1 << order)) {
++			if (++sb_tries >= 4)
++				goto sb_giveup;
+ 			printk("\tretry remapping...\n");
+ 			msleep(10);
+ 		}
++		if (order > page->private && ++sb_tries >= 12) {
++sb_giveup:
++			dvr_reserved_start = 0;
++			dvr_reserved_count = 0;
++			printk("remap: block %p has unmovable pages, trying another\n", page_address(page));
++			if (sb_nskip < 16) {
++				sb_skip[sb_nskip++] = page;
++				goto sb_again;
++			}
++			free_dvrbp_memory(page, order);
++			for (sb_k = 0; sb_k < sb_nskip; sb_k++)
++				free_dvrbp_memory(sb_skip[sb_k], order);
++			return NULL;
++		}
++		for (sb_k = 0; sb_k < sb_nskip; sb_k++)
++			free_dvrbp_memory(sb_skip[sb_k], order);
++		sb_nskip = 0;
+ 		if (order > page->private) {
+ 			struct page *mypage = dvr_reserved_start;
+ 			int aaa;
+--- mm/swapfile.c.orig-104	2026-12-12 23:07:55.177762799 -0500
++++ mm/swapfile.c	2026-12-12 23:07:55.178117033 -0500
+@@ -166,15 +166,12 @@
+ if (urgent) {
+ 	type = remap_swap_type;
+ 
+-	if ((remap_swap_area == NULL) || (remap_swap_type == -1)) {
+-		printk("No swap area dedicated for remap...\n");
+-		BUG();
+-	}
++	/* SB104: no remap swap area on our system -> fail this request instead of BUG() */
++	if ((remap_swap_area == NULL) || (remap_swap_type == -1))
++		goto out;
+ 
+-	if ((remap_swap_area->flags & SWP_ACTIVE) != SWP_ACTIVE) {
+-		printk("Swap area dedicated for remap is inactive...\n");
+-		BUG();
+-	}
++	if ((remap_swap_area->flags & SWP_ACTIVE) != SWP_ACTIVE)
++		goto out;
+ 
+ 	swap_device_lock(remap_swap_area);
+ 	offset = scan_swap_map(remap_swap_area);

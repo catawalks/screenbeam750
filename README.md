@@ -6,6 +6,12 @@ kernel 2.6.12.6-VENUS). It replaces the stock firmware with a system you fully c
 web UI with a live terminal, an HDMI dashboard / photo frame, a Wi-Fi manager, a small package tool,
 and access to the hardware video and 2-D engines.
 
+> **Works across the SBWD100 line.** The ScreenBeam 750 is an Actiontec **SBWD100B** — the same
+> RTD1185 board as the rest of the **SBWD100** family; the model numbers differ mainly by case and
+> trim (the 750 is the white-cased one). Everything here should apply to any SBWD100-series unit. It
+> has been tested on the 750 (SBWD100B); on the other variants make a full backup first (you should
+> anyway — see [INSTALL.md](INSTALL.md) part B) and treat each step as unproven until you confirm it.
+
 This repository holds the **installer, the host-side tools, and the documentation**. The flashable
 images are published as **[Releases](../../releases)** (or you can [build them yourself](docs/BUILD.md)).
 

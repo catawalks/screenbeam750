@@ -1,7 +1,10 @@
 # Hardware
 
 ## The unit
-- **Product:** ScreenBeam 750 wireless display receiver / Actiontec **SBWD100B**.
+- **Product:** ScreenBeam 750 wireless display receiver / Actiontec **SBWD100B**. The whole
+  **SBWD100** line is the same RTD1185 board, differing mainly by case and trim (the 750 is the
+  white-cased unit), so this should apply across the SBWD100 family — but it was tested only on the
+  750 (SBWD100B).
 - **SoC:** Realtek **RTD1185 "Jupiter"**, MIPS32 little-endian 24K core, ~499 MHz.
 - **RAM:** ~244 MB usable.
 - **Kernel:** vendor Linux **2.6.12.6-VENUS**.

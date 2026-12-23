@@ -4,7 +4,7 @@
 # This is THE kernel build script (2026-12-19 housekeeping: it replaces the numbered build105..119
 # scripts, which are not part of this repository). What it builds, in order:
 #   #104 allocator fix + #106 DVR zone 240 MB   (src/patch_kernel_104.py, patch_kernel_106.py)
-#   #108 NAND mtdblock read fix                 (dump/fw/patch_mtdblock_v2.sh)
+#   #108 NAND mtdblock read fix                 (patch_mtdblock_v2.sh, beside this script)
 #   YAFFS2 built in, JFFS2 off                  (src/patch_yaffs_gcc43.py; JFFS2 removed for size)
 #   partition table v5                          (src/patch_rtk_parts_v5.py)
 #   rcS: /opt from YAFFS2, sbstore blob fallback (src/yaffs/patch_rcs_yaffs.py)
@@ -37,7 +37,11 @@ grep -q 'SB116-BEGIN' "$KT/drivers/mtd/nand/rtk_nand.c" || { echo "partition pat
 
 python3 "$D/src/patch_kernel_104.py"
 python3 "$D/src/patch_kernel_106.py"
-bash "$D/dump/fw/patch_mtdblock_v2.sh" >/dev/null
+# The mtdblock fix sits beside this script here; in the original working tree it is dump/fw/.
+MTDFIX="$(cd "$(dirname "$0")" && pwd)/patch_mtdblock_v2.sh"
+[ -f "$MTDFIX" ] || MTDFIX="$D/dump/fw/patch_mtdblock_v2.sh"
+[ -f "$MTDFIX" ] || { echo "patch_mtdblock_v2.sh not found beside this script or in $D/dump/fw"; exit 1; }
+bash "$MTDFIX" >/dev/null
 grep -q 'PATCH #108' "$KT/drivers/mtd/mtdblock.c" || { echo "mtdblock patch missing"; exit 1; }
 python3 "$D/src/patch_yaffs_gcc43.py"
 cd "$KT"

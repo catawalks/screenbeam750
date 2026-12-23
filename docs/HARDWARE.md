@@ -14,6 +14,9 @@
 ## NAND flash
 - **Part:** Hynix **H27U2G8F2C**, SLC, **256 MB**.
 - **Geometry:** 128 KB erase blocks, 2 KB pages, 64 B spare (OOB) per page. ~100k P/E cycles/block.
+  On the chip itself (seen in a chip-off read) each page is stored as four runs of 512 data bytes +
+  16 spare bytes, not 2048 data bytes followed by 64 spare bytes; to get the data out of such a raw
+  read, keep 512 of every 528 bytes.
 - **Factory bad blocks:** a handful, in the high blocks (above 1824 on the reference units). The
   driver keeps a bad-block table and redirects around them; see the bad-block check in
   [INSTALL.md](../INSTALL.md) part B.

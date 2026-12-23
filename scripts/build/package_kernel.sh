@@ -1,6 +1,6 @@
 #!/bin/bash
 # package_kernel.sh <N> - package kernel N as a NAND block set in the PROVEN #105 layout.
-# (2026-12-19 housekeeping: replaces the per-kernel package scripts, now in src/_archive.)
+# (2026-12-19 housekeeping: replaces the per-kernel package scripts, which are not part of this repository.)
 #   table blk 128 (VERONA table of #105 with only the kernel length + checksum changed),
 #   kernel blk 129 x52 (AES-128-CBC, gKIMG, IV 0), audio/video firmware blocks = #105's, NOT moved.
 # Input: own-system/nand-hdmi$N/vmlinux-$N.bin (kexec-tested). Output: same directory.

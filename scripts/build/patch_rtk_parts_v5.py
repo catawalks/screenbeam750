@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # patch_rtk_parts_v5.py  (#122+) - static NAND partition table v5 (2026-12-19).
 #
-# v4 (#121, src/_archive/src-top/patch_rtk_parts_v4.py) kept a 2 MB "spare" (sbcfg settings block +
+# v4 (#121, an earlier script not in this repository) kept a 2 MB "spare" (sbcfg settings block +
 # layout marker) and a 14 MB "sbstore" (fallback blob of /opt) between "mc" and "data". The owner
 # decided to give both to /opt: settings moved into a file on /opt, the blob fallback was dropped.
 #   mtd0 rtk_nand whole chip   (absolute-offset users: flash_kernel.sh, mc loop mount, layout marker)
@@ -39,7 +39,7 @@ if B in s:
         print("[rtk_parts v5] already patched - skipping"); sys.exit(0)
     s = strip(s)          # replace an older table
 if "rtk_parts[]" in s:
-    print("ERROR: #109 patch_rtk_parts.py is applied; run src/_archive/src-top/patch_rtk_parts_revert.py first", file=sys.stderr); sys.exit(1)
+    print("ERROR: #109 patch_rtk_parts.py is applied; revert that patch first (the revert script is not part of this repository)", file=sys.stderr); sys.exit(1)
 
 TABLE = B + '''
 /* static ScreenBeam partition table v5, registered AFTER the whole-chip mtd0 (128KB erase block) */

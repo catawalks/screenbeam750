@@ -2,7 +2,7 @@
 # build_kernel.sh <N> [--kexec-test]  - build kernel number N from the current tree state.
 #
 # This is THE kernel build script (2026-12-19 housekeeping: it replaces the numbered build105..119
-# scripts, now in src/_archive/kernel-scripts). What it builds, in order:
+# scripts, which are not part of this repository). What it builds, in order:
 #   #104 allocator fix + #106 DVR zone 240 MB   (src/patch_kernel_104.py, patch_kernel_106.py)
 #   #108 NAND mtdblock read fix                 (dump/fw/patch_mtdblock_v2.sh)
 #   YAFFS2 built in, JFFS2 off                  (src/patch_yaffs_gcc43.py; JFFS2 removed for size)
@@ -24,7 +24,7 @@ export PATH=$MSDK:$PATH
 grep -q -i sbdbg "$KT/init/main.c" "$KT/drivers/video/venusfb.c" && { echo "kexec debug instrumentation still in the tree: run src/kexec/unbuild_dbg.sh"; exit 1; }
 
 if grep -q "rtk_parts\[\]" "$KT/drivers/mtd/nand/rtk_nand.c" && ! grep -q SB116-BEGIN "$KT/drivers/mtd/nand/rtk_nand.c"; then
-  echo "the tree holds the old #109 (v1) partition table: run src/_archive/src-top/patch_rtk_parts_revert.py first"; exit 1
+  echo "the tree holds the old #109 (v1) partition table: revert that patch first (the revert script is not part of this repository)"; exit 1
 fi
 python3 "$D/src/patch_rtk_parts_v5.py"
 grep -q 'partition table v5' "$KT/drivers/mtd/nand/rtk_nand.c" || { echo "v5 table missing"; exit 1; }

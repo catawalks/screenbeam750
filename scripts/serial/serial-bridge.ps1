@@ -1,7 +1,7 @@
 # Persistent serial bridge for the ScreenBeam (RTD1185) console on COM3.
 # Opens the port ONCE and holds it steady for the whole session — no open/close churn,
 # no BREAK, DTR/RTS set once and held low (churn at power-up is what triggers the false
-# "hello_world!" ROM reset loop; see BOOT_RECOVERY.md / realtek-monitor memory).
+# "hello_world!" ROM reset loop; see docs/RECOVERY.md).
 #   RX  -> appended (decoded; printable + <HH> for control bytes) to $Rx
 #   TX  -> any bytes appended to $Tx (binary) are sent verbatim, in order
 #   Stop by creating $Stop. This is the ONE process that touches COM3; catch-monitor.ps1

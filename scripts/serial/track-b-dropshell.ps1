@@ -62,26 +62,31 @@ if (-not $caught) { "FAIL: never saw Realtek> prompt (ESC bursts: $fires). Devic
 # Let the ESC burst drain and the prompt settle. DO NOT send Ctrl-C anywhere (it triggers auto-boot).
 Start-Sleep -Milliseconds 1200
 
-# ---- Phase 2: type the setenv line, paced ----
-$posBefore = (Get-Item $Log).Length
-"Phase 2: typing linuxstart paced at ${PaceMs}ms/char..."
-foreach ($ch in $CMDLINE.ToCharArray()) {
-    Append-Bytes ([byte[]][char]$ch)
-    Start-Sleep -Milliseconds $PaceMs
+# ---- Phase 2+3: type the setenv line, paced, and verify the echo; up to 3 tries ----
+# A character is sometimes lost (seen 2026-12-23: the first one, "etenv"). The monitor then just prints
+# an error and waits, so the line is typed again, slower, after an empty line has brought a fresh prompt.
+$verified = $false
+for ($try = 1; $try -le 3 -and -not $verified; $try++) {
+    $pace = $PaceMs + 15 * ($try - 1)
+    Append-Bytes ([byte[]](0x0d)); Start-Sleep -Milliseconds 800
+    $posBefore = (Get-Item $Log).Length
+    "Phase 2: typing linuxstart paced at ${pace}ms/char (try $try)..."
+    foreach ($ch in $CMDLINE.ToCharArray()) {
+        Append-Bytes ([byte[]][char]$ch)
+        Start-Sleep -Milliseconds $pace
+    }
+    Append-Bytes ([byte[]](0x0d))   # CR
+    Start-Sleep -Milliseconds 1500
+    $fs = [IO.File]::Open($Log,'Open','Read','ReadWrite'); [void]$fs.Seek($posBefore,'Begin')
+    $sr = New-Object IO.StreamReader($fs); $echo = $sr.ReadToEnd(); $sr.Close()
+    # The bridge's <<TX>> markers and line breaks split the echo: strip them, then require the WHOLE command.
+    $flat = ($echo -replace '<<TX[^>]*>>','') -replace '\s+',''
+    $verified = $flat.Contains(($CMDLINE -replace '\s+','')) -and ($flat -notmatch 'Commandnotfound')
+    if (-not $verified) { "  echo not complete on try $try" }
 }
-Append-Bytes ([byte[]](0x0d))   # CR
-Start-Sleep -Milliseconds 1500
-
-# ---- Phase 3: verify the echoed line ----
-$fs = [IO.File]::Open($Log,'Open','Read','ReadWrite'); [void]$fs.Seek($posBefore,'Begin')
-$sr = New-Object IO.StreamReader($fs); $echo = $sr.ReadToEnd(); $sr.Close()
-"--- echo after setenv ---"
-($echo -split "`n" | Where-Object { $_ -notmatch '^<<TX' -and $_.Trim() -ne '' } | Select-Object -Last 8) -join "`n"
-# The bridge's <<TX>> markers and line breaks split the echo: strip them, then require the WHOLE command.
-$flat = ($echo -replace '<<TX[^>]*>>','') -replace '\s+',''
-if (-not $flat.Contains(($CMDLINE -replace '\s+',''))) {
-    "FAIL: did not see the full command echoed back (marker-stripped comparison). linuxstart may be wrong."
-    "Aborting BEFORE continue. Re-read env with 'setenv' to inspect; nothing was booted."
+if (-not $verified) {
+    "FAIL: did not see the full command echoed back in 3 tries. linuxstart may be wrong."
+    "Aborting BEFORE continue; nothing was booted. Power-cycle and run again."
     return
 }
 "=== linuxstart echo verified (whole command) ==="

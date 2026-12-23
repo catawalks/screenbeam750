@@ -72,7 +72,9 @@ def main():
         if d.count(b'\xff') == len(d) or d.count(b'\0') == len(d): sys.exit("%s firmware area in the dump is blank" % k)
         fw[k] = d + b'\xff' * (n * E - len(d))
     # our table (v01) from the golden image, with this unit's firmware lengths
-    tb = bytearray(open(os.path.join(gold, 'table_block.bin'), 'rb').read())
+    tpath = os.path.join(gold, 'table_block.bin')      # beside this script when the image folder has none
+    if not os.path.exists(tpath): tpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table_block.bin')
+    tb = bytearray(open(tpath, 'rb').read())
     tlen = 0x20 + sum(struct.unpack(">II", tb[0x18:0x20]))
     _, ours = parse(bytes(tb))
     for k, blk in (('audio', AUDIO_BLK), ('video', VIDEO_BLK)):

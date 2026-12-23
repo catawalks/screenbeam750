@@ -49,6 +49,8 @@ try {
         if (((Get-Date) - $lastFlush).TotalMilliseconds -ge 400) {
             if ($rxSb.Length -gt 0) { $rxSb.ToString() | Add-Content -Encoding utf8 -NoNewline $Rx; [void]$rxSb.Clear() }
             $lastFlush = Get-Date
+            # heartbeat: sb-install.ps1 takes a bridge as running while this file is fresh
+            try { [IO.File]::WriteAllText("$PSScriptRoot\bridge-alive.txt", "$PID $Port") } catch {}
         }
         Start-Sleep -Milliseconds 15
     }

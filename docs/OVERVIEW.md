@@ -48,6 +48,14 @@ Core pieces:
   order from start to finish** with the released images: a new backup, the set built from the unit's
   own backup, `flash_unit.sh` run from the stick copy, a first start from cold power-off, `optcheck`
   OK with 73 files, and Wi-Fi, web login and dashboard back after a restart. One unit, one run.
+- **The one-command install** ([INSTALL.md](../INSTALL.md), "The short way") has been run once, on that
+  same unit after another restore to stock: backup to a file on the stick, firmware move, flash, cold
+  first start, setup, `optcheck` OK. Its `-Mode check`, `-RawBackup` and `-NoCatch` options and the
+  catcher's retry of a lost character have not been exercised on a full run.
+- The `/opt` image was rebuilt after that run with one changed file: the dashboard (`sbfb`) now recovers
+  when the HDMI console is hung up at boot. With the earlier image no key reached the dashboard and it
+  used a full CPU. The fixed binary was installed on the test unit by hand and checked across a restart
+  (idle); a complete install from the rebuilt image has not been run.
 - Known **not yet** exercised as written here: the serial kernel-loader recovery path on a truly dead flash;
   and the automatic Wi-Fi-driver reload inside the restore script (no stall has triggered it since
   the transfer sizes were reduced). Treat these as plausible-but-unproven and keep your backup.

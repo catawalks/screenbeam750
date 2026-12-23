@@ -8,10 +8,16 @@ repo). A release contains the **clean, unit-independent** halves of the system:
 | `kernel_block.bin` | the golden kernel `#123`, encrypted for the stock secure boot | NAND block 129 (×52) |
 | `opt_image.bin` | the clean `/opt` filesystem image | NAND block 256 (×68) |
 | `vmlinux-123.bin` *(optional)* | the decrypted kernel, for serial recovery ([docs/RECOVERY.md](docs/RECOVERY.md)) | RAM load |
+| `table_block.bin` | this system's boot table (also in `scripts/flash/`) | NAND block 128 |
 | `SHA1SUMS` | checksums of the above | — |
 
-These carry **no personal data**. Your unit's own audio/video firmware is taken from its backup at
-install time by `make_unit_set.py`, so the images are the same for every unit.
+These carry **no personal data**. Your unit's own audio/video firmware is taken from the unit at
+install time (by `install.sh` on the unit, or by `make_unit_set.py` from its backup), so the images are
+the same for every unit.
+
+**`kernel-123`, updated 2026-12-23:** `opt_image.bin` was replaced (one file changed: the dashboard no
+longer loses the keyboard and spins when the console is hung up at boot), and `table_block.bin` was
+added. If you installed the earlier image, update `/opt/sbdash/bin/sbfb` or reinstall.
 
 ## Verify before you flash
 After downloading, check the sums against `SHA1SUMS`:

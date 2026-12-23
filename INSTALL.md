@@ -1,21 +1,74 @@
 # Installing the golden system on a ScreenBeam 750
 
-Step by step, from an untouched unit to the running custom system.
+From an untouched unit to the running custom system. There are two ways:
 
-> **The unit's own firmware is overwritten in part C. Until then nothing on the unit changes and a
-> power-cycle brings the stock system back.** Part B makes a full backup first, and
+- **[The short way](#the-short-way)** — three commands on the PC; the unit backs itself up and flashes
+  itself. For units with stock firmware **2.15.46.0** (shown on the stock home screen).
+- **[The manual way](#the-manual-way)** — the same steps typed by hand. Use it when the short way
+  refuses your unit, or to see exactly what happens.
+
+> **The unit's own firmware is overwritten by the install.** A full backup is made first, and
 > [RESTORE_STOCK.md](RESTORE_STOCK.md) puts it back, so this is reversible — but only if you keep that
-> backup. Read all of part A–C once before you start.
+> backup.
 
-This guide assumes Windows + PowerShell for the host side (the serial and flashing helpers are
-PowerShell). The build-from-source path (not needed for a normal install) is in
-[docs/BUILD.md](docs/BUILD.md).
+This guide assumes Windows + PowerShell on the PC. Building from source (not needed for an install) is
+in [docs/BUILD.md](docs/BUILD.md).
 
-## You need
+## The short way
+You need:
+- **The flash images**: `kernel_block.bin`, `opt_image.bin` and `SHA1SUMS` from this project's GitHub
+  **Releases**, in one folder, e.g. `images\`.
+- **This repository** on the PC.
+- **A 3.3 V USB-serial adapter** on the unit's UART pads (TX, RX, GND; [docs/HARDWARE.md](docs/HARDWARE.md)).
+  **3.3 V only.** The scripts use COM3; add `-Port COMx` for another port.
+- **A USB stick** with a FAT32 partition and **300 MB free**. Nothing on it is deleted.
+- **A USB keyboard and an HDMI screen** for the first start.
+
+All commands are run from the repository folder.
+
+1. **Prepare the stick** (here drive `E`). It copies the images and the install script into a folder
+   `sbinstall` and checks them:
+   ```powershell
+   & .\scripts\flash\sb-prepare-stick.ps1 -Drive E -Images .\images
+   ```
+   Eject the stick. With the unit **switched off**, plug the stick into it and connect the serial adapter.
+2. **Install.** Start this, then switch the unit on when it tells you to:
+   ```powershell
+   & .\scripts\flash\sb-install.ps1
+   ```
+   It takes about 15 minutes, most of it the backup. **Leave the power on until it ends.** It stops the
+   boot, opens a root shell, and has the unit:
+   - check the files, its bad-block list, and that its boot table and firmware are the stock 2.15.46.0 ones;
+   - copy its **whole flash to a file on the stick** and compare the two;
+   - move its own audio/video firmware and write the five images, reading each one back.
+
+   It must end with `INSTALLED`.
+   - If it says `STOPPED`, nothing was written: switch the unit off and on, and the stock system is back.
+   - **If it says `FAILED WHILE WRITING`, do not switch the unit off.** Run `sb-install.ps1 -NoCatch`.
+3. **First start.** Switch the unit off, take the stick out, plug in the keyboard, switch on. Continue
+   with [part D](#d-first-start) and [part E](#e-check-it) below.
+4. **Save the backup.** Put the stick in the PC:
+   ```powershell
+   & .\scripts\flash\sb-save-backup.ps1 -Drive E -To .
+   ```
+   It copies `nand_stock_backup_<md5>.bin` and checks it. **Keep that file: it is the only copy of your
+   unit's stock system.**
+
+`sb-install.ps1 -Mode check` does everything except writing the flash (it still makes the backup), if
+you want to see whether your unit is accepted first.
+
+---
+
+## The manual way
+Read all of part A–C once before you start. **The unit's own firmware is overwritten in part C. Until
+then nothing on the unit changes and a power-cycle brings the stock system back.**
+
+### You need
 - **The flash images.** Download `kernel_block.bin` and `opt_image.bin` (and `SHA1SUMS`) from this
-  project's GitHub **Releases** into a folder on the PC, e.g. `images\`. These two are the clean,
+  project's GitHub **Releases** into a folder on the PC, e.g. `images\`. (The third file of a set,
+  `table_block.bin`, is in `scripts\flash\`; `make_unit_set.py` finds it there.) These two are the clean,
   unit-independent halves of the system. (Or build them yourself — [docs/BUILD.md](docs/BUILD.md).)
-- **This repository** checked out on the PC, with Python 3 installed.
+- **This repository** checked out on the PC, with **Python 3** installed.
 - **A 3.3 V USB-serial adapter** wired to the unit's UART pads: TX, RX, GND. It enumerates as a COM
   port; the scripts default to **COM3** — pass `-Port COMx` if yours differs. See
   [docs/HARDWARE.md](docs/HARDWARE.md) for the pads and adapter notes. **3.3 V logic only — 5 V will
@@ -24,7 +77,7 @@ PowerShell). The build-from-source path (not needed for a normal install) is in
   partition of **at least 256 MB whose contents you don't mind losing** (holds the raw NAND backup).
 - **A USB keyboard and an HDMI screen** for first-boot setup (a USB HDMI capture dongle works too).
 
-## Rules (read these)
+### Rules (read these)
 - At the boot monitor, **never send Ctrl-C** — it starts the stock system instead of dropping to the
   prompt.
 - **Do not plug or unplug the stick while the stock kernel is running.** It hangs the shell. To move

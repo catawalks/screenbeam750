@@ -14,6 +14,7 @@ nand_*.bin
 scripts/serial/bridge-rx.log
 scripts/serial/bridge-tx.bin
 scripts/serial/bridge-stop.flag
+scripts/serial/bridge-alive.txt
 scripts/serial/*.log
 
 # misc

@@ -44,7 +44,10 @@ Core pieces:
 - A full install has been carried out on a stock unit: backup, per-unit set, flash, first-boot setup,
   storage build, Wi-Fi, dashboard — and then a **restore to stock**, which read back byte-for-byte
   equal to the backup and booted the factory firmware.
-- Known **not yet** exercised as written here: a first boot started from cold power-off (the test
-  install restarted via `reboot -f`); the serial kernel-loader recovery path on a truly dead flash;
+- **The install was then repeated on that unit from stock, following [INSTALL.md](../INSTALL.md) in
+  order from start to finish** with the released images: a new backup, the set built from the unit's
+  own backup, `flash_unit.sh` run from the stick copy, a first start from cold power-off, `optcheck`
+  OK with 73 files, and Wi-Fi, web login and dashboard back after a restart. One unit, one run.
+- Known **not yet** exercised as written here: the serial kernel-loader recovery path on a truly dead flash;
   and the automatic Wi-Fi-driver reload inside the restore script (no stall has triggered it since
   the transfer sizes were reduced). Treat these as plausible-but-unproven and keep your backup.

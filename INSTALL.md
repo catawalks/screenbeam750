@@ -53,6 +53,16 @@ commands **for the unit**, sent over serial one at a time with the helper shown 
    It stops the boot at the monitor, types the boot line, checks the echo, and lands a root shell.
    Wait for `SUCCESS`. If it fails, power-cycle the unit and run it again — nothing is written to the
    unit by this step.
+
+   One failure does not need a power-cycle: if it stops with *"did not see the full command echoed
+   back"*, a character was lost while typing and the unit is still waiting at the `Realtek>` prompt.
+   Send the `setenv linuxstart "…"` line the catcher printed at its start (`cmdline: …`) again with the
+   step-A3 helper at `-PaceMs 70`, check that the echo is complete, then send `continue`:
+   ```powershell
+   & .\scripts\serial\sh.ps1 -PaceMs 70 -WaitMs 2500 -Cmd 'setenv linuxstart "go 0x80100000 mtdparts=rtk_nand:187264k,29056k rootfstype=squashfs root=31:01 init=/bin/sh"'
+   & .\scripts\serial\sh.ps1 -PaceMs 70 -WaitMs 45000 -Cmd 'continue'
+   ```
+   Nothing is saved: the line only lasts until the next power-cycle.
 3. Send commands to the unit one at a time with the helper (it types slowly on purpose — fast input
    loses characters). Raise `-WaitMs` for slow commands:
    ```powershell
@@ -98,7 +108,8 @@ commands **for the unit**, sent over serial one at a time with the helper shown 
    `kernel_block.bin`, `audio_block.bin`, `video_block.bin`, `opt_image.bin`, `WRITE-PLAN.txt` and
    `SHA1SUMS` into `set_myunit\`. Read the printed plan; it must match the table in part C.
 5. Copy the set and the flash script to a new folder `golden` on the FAT partition (`E` = its drive
-   letter), then eject the stick:
+   letter), then eject the stick. If a `golden` folder is there from an earlier install, rename it
+   first — part C copies everything in the folder:
    ```powershell
    New-Item -ItemType Directory E:\golden
    Copy-Item .\set_myunit\* E:\golden
@@ -149,7 +160,7 @@ On the unit (over serial, or by SSH now that it is on Wi-Fi):
 grep ' /opt yaffs2 ' /proc/mounts
 /opt/bin/optcheck
 ```
-`optcheck` must report OK. Then open `http://<address>/` in a browser (it asks for the login you set),
+`optcheck` must report OK (73 files with the `kernel-123` release images). Then open `http://<address>/` in a browser (it asks for the login you set),
 restart the unit once, and confirm Wi-Fi and the dashboard come back on their own. Finally stop the
 serial bridge by creating `scripts\serial\bridge-stop.flag`.
 

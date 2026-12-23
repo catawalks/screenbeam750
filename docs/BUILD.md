@@ -25,6 +25,9 @@ for a reference unit). They were developed under WSL.
    - `patch_mtdblock_v2.sh` — NAND mtdblock read-path fix.
    - `patch_yaffs_gcc43.py` — build YAFFS2 in; drop JFFS2 for size.
    - `patch_rtk_parts_v5.py` — the custom partition table ([PARTITIONS.md](PARTITIONS.md)).
+   - `patch_rcs_yaffs.py` — makes the initramfs boot script mount `/opt` from YAFFS2 (only when the
+     layout marker is present) and installs `sbcfg` (settings file helper) and `sbstore-v2` (a
+     compatibility stub, installed as `sbstore`) into the initramfs. All three are in `scripts/build/`.
    - plus `kernel-105-auth-remap.patch`, `kernel-106-dvr-zone.patch`, `kernel-renameat2-99.patch`.
 2. **`make_initramfs.sh`** — builds the *clean* initramfs: it copies the working initramfs and strips
    everything personal (Wi-Fi config, SSH keys, password hashes, web login), sets root's password to

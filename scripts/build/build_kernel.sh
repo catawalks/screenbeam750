@@ -7,10 +7,10 @@
 #   #108 NAND mtdblock read fix                 (patch_mtdblock_v2.sh)
 #   YAFFS2 built in, JFFS2 off                  (patch_yaffs_gcc43.py; JFFS2 removed for size)
 #   partition table v5                          (patch_rtk_parts_v5.py)
-#   rcS: /opt from YAFFS2, sbstore blob fallback (src/yaffs/patch_rcs_yaffs.py in the working tree)
+#   rcS: /opt from YAFFS2 + layout-marker guard (patch_rcs_yaffs.py; it also installs sbcfg and the
+#                                                sbstore stub, sbstore-v2, into the initramfs)
 # The patch scripts listed above sit beside this script in this repository; in the original working
-# tree they are under $SB_REPO/src and $SB_REPO/dump/fw, and both places are tried. patch_rcs_yaffs.py
-# is not in this repository: it installs userland files from the working tree into the initramfs.
+# tree they are under $SB_REPO/src and $SB_REPO/dump/fw, and both places are tried.
 # SB_INITRAMFS=<dir> builds with another initramfs tree (the golden image's clean one).
 # Output: own-system/nand-hdmi<N>/vmlinux-<N>.bin, or with --kexec-test
 #         own-system/kexec-test/vmlinux-<N>.bin (never packaged).
@@ -38,8 +38,7 @@ if grep -q "rtk_parts\[\]" "$KT/drivers/mtd/nand/rtk_nand.c" && ! grep -q SB116-
 fi
 P=$(find_patch patch_rtk_parts_v5.py src/patch_rtk_parts_v5.py); python3 "$P"
 grep -q 'partition table v5' "$KT/drivers/mtd/nand/rtk_nand.c" || { echo "v5 table missing"; exit 1; }
-[ -f "$D/src/yaffs/patch_rcs_yaffs.py" ] || { echo "src/yaffs/patch_rcs_yaffs.py is missing from $D (it is part of the working tree, not of this repository)"; exit 1; }
-python3 "$D/src/yaffs/patch_rcs_yaffs.py"
+P=$(find_patch patch_rcs_yaffs.py src/yaffs/patch_rcs_yaffs.py); SB_REPO="$D" python3 "$P"
 grep -q YAFFS-OPT /root/sbrootfs/initramfs/etc/init.d/rcS || { echo "rcS not patched"; exit 1; }
 grep -q SBLAYOUT5 /root/sbrootfs/initramfs/etc/init.d/rcS || { echo "rcS layout guard missing"; exit 1; }
 grep -q "compatibility stub" /root/sbrootfs/initramfs/usr/sbin/sbstore || { echo "initramfs sbstore is not the stub"; exit 1; }

@@ -1,0 +1,14 @@
+#!/bin/sh
+# sbstore - compatibility stub (2026-12-19, partition table v5).
+# /opt is a YAFFS2 filesystem on NAND: every change is persistent as soon as it is written.
+# The gzip-blob store this script used to implement (and its boot fallback) no longer exists -
+# its NAND blocks belong to /opt now, so nothing here may write to raw NAND.
+# The callers that still run "sbstore save" (ha, wifijoin, sbpkg, sbdash, the web UI) get a sync.
+# The full implementation is in git history (src/sbstore-v2 before commit "table v5").
+case "$1" in
+  save)      sync; echo "sbstore: /opt is on YAFFS2 - already persistent (synced)"; exit 0 ;;
+  seedcache) exit 0 ;;
+  erase)     exit 0 ;;
+  restore|valid) exit 1 ;;      # there is no blob
+  *) echo "usage: sbstore save   (no-op: /opt is persistent)" >&2; exit 2 ;;
+esac

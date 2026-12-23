@@ -1,0 +1,25 @@
+#!/bin/sh
+# sbcfg - persistent key/value settings (web UI login, optional Wi-Fi override).
+# 2026-12-19 (partition table v5): stored as a file on /opt instead of a raw NAND erase block.
+# The file holds a password hash and possibly a Wi-Fi key: it lives in /opt/wifi, which is one of
+# the device-only directories that never leave the device.
+# Format: first line "# SBCFG v1", then KEY=VALUE lines.
+F=/opt/wifi/sbcfg.conf
+_valid() { [ -f "$F" ] && head -1 "$F" 2>/dev/null | grep -q '^# SBCFG v1'; }
+case "$1" in
+  get)
+    _valid || exit 1
+    grep "^$2=" "$F" 2>/dev/null | head -1 | sed "s/^$2=//"
+    ;;
+  set)
+    grep -q ' /opt yaffs2 ' /proc/mounts 2>/dev/null || { echo "sbcfg: /opt is not mounted - not saved" >&2; exit 1; }
+    mkdir -p /opt/wifi; T=$F.new.$$; : > "$T.body"
+    _valid && grep '^[A-Za-z_][A-Za-z0-9_]*=' "$F" 2>/dev/null | grep -v "^$2=" >> "$T.body"
+    printf '%s=%s\n' "$2" "$3" >> "$T.body"
+    { printf '# SBCFG v1\n'; sort "$T.body"; } > "$T" && chmod 600 "$T" && mv "$T" "$F"
+    rm -f "$T.body"; sync
+    ;;
+  valid) _valid ;;
+  dump)  _valid && cat "$F" ;;
+  *) echo "usage: sbcfg get KEY | set KEY VALUE | valid | dump" >&2; exit 2 ;;
+esac

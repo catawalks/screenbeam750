@@ -36,6 +36,8 @@ images are published as **[Releases](../../releases)** (or you can [build them y
   dashboard / photo frame.
 - Optional extras documented but **not** part of a default install: Home Assistant / UniFi widgets,
   a Bluetooth stack via a USB adapter, the stock media player, direct H.264/MPEG-2 decode.
+  The media-player work is parked and published for anyone who wants to pick it up:
+  [`media-center/`](media-center/README.md) and [`docs/MEDIA_CENTER.md`](docs/MEDIA_CENTER.md).
 
 ## Start here
 1. **[INSTALL.md](INSTALL.md)** — the full walkthrough, from an untouched unit to the running system.

@@ -1,0 +1,957 @@
+IN : /tmp/ramfs/smb
+IN : /tmp/ramfs
+OUT : /tmp/ramfs/smb
+finish default module register 
+finish rtse module register 
+finish devmem module register 
+finish rtk_keyboard module register 
+finish keyboard module register 
+finish ps2mouse module register 
+(t=1024) +DfbProcessAP::DfbProcessAP(const char*, const char*):
+(t=1024) +DfbProcessAP::DfbProcessAP(const char*, const char*):
+[Dlna DMR] this is GDlnaMediaRendererAP
+CMD: mkdir -p /tmp/netb/smb 
+CMD: mkdir -p /tmp/smb 
+downloader 0 starts, 0x1884488
+downloader 1 starts, 0x1884598
+CMD: ifconfig > /tmp/netb/samba_my_ip 
+
+
+
+
+
+
+ WARNING WARNING WARNING m_db_manage_flag_cnt = -1 
+
+
+
+
+
+DB FILENAME = /tmp/ramfs/Setup 
+[DataObject.cpp 574] ---- Create new DB Start -/usr/local/etc/dvdplayer/Setup----
+[DataObject.cpp 693] database compact ok!!
+[DataObject.cpp 599] ---- Create new DB End -----
+[DataObject.cpp 464]DB Develop Version same . Don't be upgrade. 
+[DataObject.cpp 503]DB Version same . Don't be upgrade. 
+
+
+
+ m_BookMark_Size=4096 m_Signature_Size=16 
+
+
+RestoreNetDefault: 638
+org change count = 0 ,  total change count = 216 
+GrandMa Revision: 431867
+@@@WT: Instance:426: new RtkBootUP @@@***256MB version...
+
+!!!BootUP!!!
+Bootup t1 = 1797137488.174 sec
+Bootup t2 = 1797   Memory address 0x40000000
+137488.178 sec
+pli initializati *****************    se open: queue = 0   *********************
+on...
+Can't fin *****************    se open: initialized = 0  *********************
+d the parameter:arch/mips/realtek-boards/drivers/se.c, 665: offset = 0, se_devices = 8d038000
+ ddr_pcs...
+###arch/mips/realtek-boards/drivers/se.c, 675: offset = 0
+############ ddr_pcs name is ’arch/mips/realtek-boards/drivers/se.c, 719: length = 20480
+}xØ|x
+>>> sarch/mips/realtek-boards/drivers/se.c, 720: offset = 218333184
+tart_addr = 0x40arch/mips/realtek-boards/drivers/se.c, 727: offset = 218333184
+000000
+Bootup tarch/mips/realtek-boards/drivers/se.c, 665: offset = 98316, se_devices = 8d038000
+3 = 1797137488.1arch/mips/realtek-boards/drivers/se.c, 675: offset = 402702336
+90 sec
+--- RtkBarch/mips/realtek-boards/drivers/se.c, 719: length = 4096
+ootUP(97): 114.1arch/mips/realtek-boards/drivers/se.c, 720: offset = 402702336
+97 sec
+pli_alloarch/mips/realtek-boards/drivers/se.c, 727: offset = 402702336
+cContinuousMemoryMesg:1086 AUTH_IOCQALLOC fd:16 size:16384 ptr:0x4da04000
+sem key 20170323 does not exist. Create it
+filename is ./directfbrc 
+filename is /usr/local/etc/dvdplayer/directfbrc +++ ALLOC index: 45056 order: 11 
+
+filename is /t1. start remap DVR zone 8c000000(80923000) 2048...
+mp/.directfbrc 
+filename is /var/lib/jenkins/jobs/SBWD-BE/workspace/Actiontec_QA20120411_Jupiter_1185_AP431867_20120623_release/system/branch_src_sharedMemory_integration/Platform_Lib/Graphics/DirectFB/build/etc/directfbrc.dvdplayer-directfb 
+filename is /tmp/.directfbrc.dvdplayer-directfb 
+finish mouse init  in DirectFBInit
+WARNING!!! JUPITER => force zone count to 2
+2. redo mapping pages 32...
+map_done is 1504...
+	retry remapping...
+pli_allocContinu[AUDIO] Receive debug memory address x  0x81be7b28 !
+[AUDIO] Debug memory address *x is  0x0d927e00 !
+
+SetLPrintBuffer: header address =  0x00000000
+1. start remap DVR zone 8c000000(80923000) 2048...
+ousMemoryMesg:102. redo mapping pages 32...
+86 AUTH_IOCQALLOmap_done is 0...
+C fd:16 size:368	retry remapping...
+ ptr:0x4d927e00
+pli_allocContinuousMemoryMesg:1[I2C0] i2c speed changed to 50 KHz
+086 AUTH_IOCQALLOC fd:16 size:260 ptr:0x4d927400
+Video DebugMem Physical Addres1. start remap DVR zone 8c000000(80923000) 2048...
+s = 0xd927400
+2. redo mapping pages 32...
+
+[HDMI]: Hotplugmap_done is 0...
+ Change !!! -1 -	retry remapping...
+> 1 HDMI Cable plugged in. t=488.573 T=0
+BootUP.cpp : DG_Warm_Init() here1. start remap DVR zone 8c000000(80923000) 2048...
+ 
+pli_allocCont2. redo mapping pages 32...
+inuousMemoryMesgmap_done is 0...
+:1086 AUTH_IOCQAremap: block 8c000000 has unmovable pages, trying another
+LLOC fd:16 size:+++ ALLOC index: 47104 order: 11 
+1024 ptr:0x4d9121. start remap DVR zone 8c800000(80933000) 2048...
+c00
+will run direct_initialize 
+
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~| DirectFB 1.4.2 |~~~~~~~~~~~~~~~~~~~~~~~~~~
+        (c) 2001-2009  The world wide DirectFB Open Source Community
+        (c) 2000-2004  Convergence (integrated media) GmbH
+      ----------------------------------------------------------------
+
+2. redo mapping pages 22...
+map_done is 2026...
+	retry remapping...
+shmpool_ioctl: +
+shmpool_ioctl: +
+shmpool_ioctl: +
+shmpool_ioctl: +
+<<<<<<  core_parts[i]  = clipboashmpool_ioctl: +
+rd_core  >>>>>>>shmpool_ioctl: +
+
+<<<<<<  core_p1. start remap DVR zone 8c800000(80933000) 2048...
+arts[i]  = color2. redo mapping pages 22...
+hash_core  >>>>>map_done is 0...
+>>
+<<<<<<  core	retry remapping...
+_parts[i]  = surface_core  >>>>>>>
+<<<<<<  core_parts[i]  = system_core  >>>>>>>
+<<<<<<  core_parts[i]  = input_core  >>>>>>>1. start remap DVR zone 8c800000(80933000) 2048...
+
+init ps2mouse s2. redo mapping pages 22...
+uccess, the devimap_done is 0...
+ce_file is /dev/	retry remapping...
+input/mice 
+1. start remap DVR zone 8c800000(80933000) 2048...
+2. redo mapping pages 22...
+map_done is 0...
+remap: block 8c800000 has unmovable pages, trying another
++++ ALLOC index: 40960 order: 11 
+1. start remap DVR zone 8b000000(80903000) 2048...
+map_done is 0...
+--- FREE index: 45056 order: 11 
+--- FREE index: 47104 order: 11 
+pli_allocContinuousMemoryMesg:1086 AUTH_IOCQALLOC fd:16 size:8388608 ptr:0x4b000000
+ create  ps+++ ALLOC index: 45056 order: 12 
+2mouseEventThrea1. start remap DVR zone 8c000000(80923000) 4096...
+d $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+<<<<<<  core_parts[i]  = graphics_core  >>>>>>>
+open pli interface twice...
+start[0-3] = {7001a500, 7001a504, 7001a508, 7001a50c}
+end[0-3] = {7001a510, 7001a514, 7001a518, 7001a51c}
+2. redo mapping pages 60...
+map_done is 1765...
+	retry remapping...
+[AO][cs][I2S][ 0x02200000  0x0000000b]
+[AO][cs][SPF][ 0x02200000  0x0000000b]
+[AO][cs][HDMI][ 0x02200000  0x0000000b]
+1. start remap DVR zone 8c000000(80923000) 4096-------------------
+Audio Version = 580479 (jupiter)
+Common Version = 563752
+Binary src compiled at Dec 13 2019 17:16:41
+Note = 
+--------.-----------
+ClassifyBonding  0x0000030a, num =  0x00000005 DC (DA)
+>>> AO: Actiontec 1.4.34
+[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF S.ELECTION: PCM FIFO.
+2. redo mapping pages 60...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 60...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 60...
+map_done is 0...
+remap: block 8c000000 has unmovable pages, trying another
++++ ALLOC index: 36864 order: 12 
+1. start remap DVR zone 8a000000(808e3000) 4096...
+map_done is 0...
+--- FREE index: 45056 order: 12 
+pli_allocContinu+++ ALLOC index: 45056 order: 12 
+ousMemoryMesg:101. start remap DVR zone 8c000000(80923000) 4096...
+86 AUTH_IOCQALLO2. redo mapping pages 60...
+C fd:16 size:167map_done is 0...
+77216 ptr:0x4a00	retry remapping...
+0000
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 60...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 60...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 60...
+map_done is 0...
+remap: block 8c000000 has unmovable pages, trying another
++++ ALLOC index: 32768 order: 12 
+1. start remap DVR zone 89000000(808c3000) 4096...
+map_done is 0...
+--- FREE index: 45056 order: 12 
+pli_allocContinushmpool_ioctl: +
+ousMemoryMesg:10shmpool_ioctl: +
+86 AUTH_IOCQALLOC fd:16 size:16777216 ptr:0x49000000
+<<<<<<  core_parts[i]  = screen_core  >>>>>>>
+<<<<<<  core_parts[i]  = layer_core  >>>>>>>
+<<<<<<  core_parts[i]  = wm_core  >>>>>>>
+DG_VoReadyNotify: 1)virt=0x49000000, phys=0x9000000, non-cache=0x69000000
+DG_DirectFB_suspend: dfb->Suspend() start ..
++ps2mouse.c/driver_close_device:
+-ps2mouse.c/driver_clos[I2C0] i2c speed changed to 50 KHz
+e_device:
++keyboard.c/driver_close_device:
+-keyboard.c/driver_close_device:
++rtk_keyboard.c/driver_close_device:
+-rtk_keyboard.c/driver_close_device:
+DG_DirectFB_suspend: dfb->Suspend() done
+
+
+[isWarmBoot] can not find file =/tmp/warmBootNextTime.log, it's cold boot this time! 
+
+BootUP.cpp : ReloadTVSystemSetting() here : bUpdateVideo=1 
+681 loadThemeSetting resource.cpp
+No THEMESET_INI exists
+-=- create MBF engine for ./Resource/font/uEGB.mbf
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is no
+
+=========[RPC AO HDMI EDID t exist!!!***keyinformation]=========
+[ARPC_HDMI_EDID] ena 0x00000001, addr 0x0d7fc400
+<Audio EDID 1> Version 2 enable
+LPCM MaxCH 0x00000002, nBit 0x00000018
+SR: 32 44 48 
+support codec format: 0x00000002
+
+=========[RPCword****
+[HDMI AO HDMI EDID information]end=========
+
+:*******The file[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFO /usr/local/etc/[AO][HPT]  0x00000004  0x00000000  0x00000000 
+
+============[AO][high aei/user/sbemibpriority task]===============
+[AO]ref EDID?(1)
+LPCM(2),AC3(0),MP3(0),MPEG1(0),MPEG2(0),AAC(0),DTS(0),
+ATRAC(0),ONE_BIT_AUDIO(0),DDP(0),DTS_HD(0),MAT(0),
+DST(0),WMA_PRO(0)
+[AO][pChMappingInfo->nAudioOutChNum=0]
+[AO][HDMI config][3 3 1 1]
+[AO][HDMI select: PCM FIFO]:[2 1 1]
+[AO][hdmi 2CH]:[0 2 1 0]
+
+[AO][HDMI_gen_audio_infoframe] begin
+mask_value  0x00000003
+Audio_Channel_Count 1 :2CH
+Sampling_Frequency 3 :48K
+HDMI_Frequency 0 CTS = 27000, N = 6144
+CA:2CH: L,R
+
+[AO][HDMI_gen_audio_infoframe] end
+user is not exis[AO][cs][I2S][ 0x02200000  0x0000000b]
+[AO][cs][SPF][ 0x02200000  0x0000000b]
+[AO][cs][HDMI][ 0x02200000  0x0000000b]
+=====t!!!***keyword**=======[AO][high priority task]end============
+**
+[HDMI]: HDMI_Device=1 => HDMI Device
+pli_allocContinuousMemoryMesg:1086 AUTH_IOCQALLOC fd:16 size:512 ptr:0x4d7fc400
+[AbstractAP.cpp:1169:ReloadTVSystemSetting] read from NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=3 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] can not find file =/tmp/video_rpc_org.bin, read data from NAND!! 
+
+[checkNandTvSystem]: start to update to NAND.... 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ORG ===================
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[checkNandTvSystem] write org-data to file = /tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ENDIAN ===================
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[common.cpp:3014:checkNandTvSystem].cmd=tar -cf /tmp/000BootParam.tar -C /tmp video_rpc.bin video_rpc_org.bin 
+[common.cpp:3022:checkNandTvSystem] can't find file=/tmp/000BootParam.tar
+[checkNandTvSystem]: after Update to NAND. isTheSame=0  (count=0)--- END! 
+[AbstractAP.cpp:1171:ReloadTVSystemSetting] read from NAND END................ 
+[VoutUtil::ApplyVideoStandardSetup] Get VideoSystem=0,  Video standard=0 (from Setup database)! 
+
+		[VoutUtil.cpp:235,SetVideoStandard] A,  format3d = -1 
+		[VoutUtil.cpp:385,SetVideoStandard]  bUpdateHdmi = true 
+		[VoutUtil.cpp:386,SetVideoStandard]   hdmiSystem = 0 
+		[VoutUtil.cpp:391,SetVideoStandard] Turn Off HDMI 
+		[VoutUtil.cpp:404,SetVideoStandard] 1,  standard = 1 
+		[VoutUtil.cpp:405,SetVideoStandard] 2,    enProg = 0 
+		[VoutUtil.cpp:406,SetVideoStandard] 3,     enDIF = 1 
+		[VoutUtil.cpp:407,SetVideoStandard] 4, enCompRGB = 0 
+		[VoutUtil.cpp:408,SetVideoStandard] 5,   pedType = 1 
+		[VoutUtil.cpp:409,SetVideoStandard] 6,  dataInt0 = 4 
+		[VoutUtil.cpp:410,SetVideoStandard] 7,  dataInt1 = 0 
+[VoutUtil.cpp:141,SetTvSystem] Turn On VIDEO
+[VoutUtil.cpp:143,SetTvSystem] Turn On VIDEO, both HDMI and CVBS
+HDMI PHY ON
+
+
+======================>[RPC][AO] HDMI Freq 27 [SD]
+
+[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFO[HDMI]: TURN ON [AO][HPT]  0x00000000  0x00000000  0x00000001 
+HDMI PHY for Jupiter/Saturn
+
+============[AO][high priority task]===============
+============[AO][high priority task]end============
+[VoutUtil.cpp:147,SetTvSystem] Turn On VIDEO, both HDMI and CVBS OK
+
+
+
+[AbstractAP.cpp:1184:ReloadTVSystemSetting] saveTvSystemToNand =0
+[AbstractAP.cpp:1189:ReloadTVSystemSetting] compare current TV system & Nand data , result = -1 
+[AbstractAP.cpp:1196:ReloadTVSystemSetting] write to NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=2 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem]: start to update to NAND.... 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ORG ===================
+0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x00 0x00 
+0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x00 0x00 0x00 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[checkNandTvSystem] write org-data to file = /tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ENDIAN ===================
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x01 
+0x00 0x00 0x00 0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[common.cpp:3014:checkNandTvSystem].cmd=tar -cf /tmp/000BootParam.tar -C /tmp video_rpc.bin video_rpc_org.bin 
+[common.cpp:3022:checkNandTvSystem] can't find file=/tmp/000BootParam.tar
+[checkNandTvSystem]: after Update to NAND. isTheSame=0  (count=0)--- END! 
+[AbstractAP.cpp:1198:ReloadTVSystemSetting] write to NAND END................ 
+abstractap semid=32769
+semctl ret=0[OsdManagerTopView.cpp:modifyOSD:1936]:m_VOutCtrl->ConfigGraphicCanvas (VO_GRAPHIC_OSD...) 
+[DrawBitmap.cpp:414] bitmap header read fail.......(./Resource/image/AEI_BACKGROUND_DEFAULT.png).......
+[I2C0] i2c speed changed to 50 KHz
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]: HDMI_Device=1 => HDMI Device
+[OsdManagerTopView.cpp:modifyOSD:1936]:m_VOutCtrl->ConfigGraphicCanvas (VO_GRAPHIC_OSD...) 
+
+
+
+ BootUP.cpp : check HDMI status ..  . getHDMIPlugged()=1 
+
+
+from main function = 26414472
+[main.cpp:617:main].Before UpdateTimeZone() and SyncToRTC()
+[main.cpp:620:main].After UpdateTimeZone() and SyncToRTC()
+ÿ
+!@#.getFactPara.ddString=dd if=/dev/mtdblock/disc bs=1k count=2048 skip=12288|tar -xvf - -C 
+[AbstractAP.cpp:2463:Init].startMode=0
+file system 3, cylinder 0
+mount to /tmp/hdd/volumes/HDD1
+file system 1, cylinder 0
+mount to na
+file system 2, cylinder 0
+mount to /tmp/hdd/root
++++ ALLOC index: 45056 order: 12 
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 8...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+remap: block 8c000000 has unmovable pages, trying another
++++ ALLOC index: 28672 order: 12 
+1. start remap DVR zone 88000000(808a3000) 4096...
+map_done is 0...
+--- FREE index: 45056 order: 12 
+pli_allocContinu+++ ALLOC index: 43008 order: 10 
+ousMemoryMesg:101. start remap DVR zone 8b800000(80913000) 1024...
+86 AUTH_IOCQALLOmap_done is 0...
+C fd:16 size:16777216 ptr:0x48000000
+pli_allocContinu+++ ALLOC index: 44032 order: 10 
+ousMemoryMesg:101. start remap DVR zone 8bc00000(8091b000) 1024...
+86 AUTH_IOCQALLOmap_done is 0...
+C fd:16 size:4194304 ptr:0x4b800000
+pli_allocContinu+++ ALLOC index: 2560 order: 3 
+ousMemoryMesg:101. start remap DVR zone 81a00000(807d7000) 8...
+86 AUTH_IOCQALLOmap_done is 8...
+C fd:16 size:419+++ ALLOC index: 45056 order: 12 
+4304 ptr:0x4bc001. start remap DVR zone 8c000000(80923000) 4096...
+000
+pli_allocContinuousMemoryMe2. redo mapping pages 450...
+sg:1086 AUTH_IOCmap_done is 8...
+QALLOC fd:16 siz	retry remapping...
+e:23796 ptr:0x41a00000
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+remap: block 8c000000 has unmovable pages, trying another
++++ ALLOC index: 24576 order: 12 
+1. start remap DVR zone 87000000(80883000) 4096...
+map_done is 0...
+--- FREE index: 45056 order: 12 
+pli_allocContinu+++ ALLOC index: 45056 order: 12 
+ousMemoryMesg:101. start remap DVR zone 8c000000(80923000) 4096...
+86 AUTH_IOCQALLOC fd:16 size:1672. redo mapping pages 450...
+77216 ptr:0x4700map_done is 0...
+0000
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+	retry remapping...
+1. start remap DVR zone 8c000000(80923000) 4096...
+2. redo mapping pages 450...
+map_done is 0...
+remap: block 8c000000 has unmovable pages, trying another
++++ ALLOC index: 20480 order: 12 
+1. start remap DVR zone 86000000(80863000) 4096...
+map_done is 0...
+--- FREE index: 45056 order: 12 
+pli_allocContinuousMemoryMesg:10[BONDING][AC3][WITH_PASSTHROUG86 AUTH_IOCQALLOH]
+[BONDING][DTS][ONLY_PASSTHROUGH]
+[BONDING][WMA][INVALID_PASSTHROUGH]
+[BONDING 5 => AUDIO_UNKNOWN_TYPE]
+[BONDING MLP key =  0x00000000, HBR =  0x00000001]
+[BONDING][MLP][INVALID_PASSTHROUGH]
+[BONDING 9 => AUDIO_UNKNOWN_TYPE]
+[BONDING][DDP][ONLY_PASSTHROUGH]
+[BONDING DTSHD getkey =  0x00000000, HBR =  0x00000001]
+[BONDING][DTSHD][ONLY_PASSTHROUGH_CORE]
+[BONDING][WMA_PRO][INVALID_PASSTHROUGH]
+[BONDING 12 => AUDIO_UNKNOWN_TYPE]
+[BONDING 17 => AUDIO_UNKNOWN_TYPE]
+[BONDING 18 => AUDIO_UNKNOWN_TYPE]
+[BONDING][WMA_LOSSLESS][INVALID_PASSTHROUGH]
+[BONDING 35 => AUDIO_UNKNOWN_TYPE]
+High =  0x00000000, Low =  0x0301a04a
+The following Format is supported:
+MPEG
+LPCM
+AAC
+MP4 LC-AAC
+MP4 HE-AAC
+RAW AAC
+A Law PCM
+u Law PCM
+C fd:16 size:16777216 ptr:0x46000000
+pli_allocC
+ [RPC] TAGC_ENABLE = 0 
+
+ [RPC] FAGC_ENABLE = 0 
+
+ [RPC] AGC_HW_volume_Protection = 0 
+
+ [RPC] AGC_HW_EQ_Protection = 0 
+
+ [RPC] AGC_HW_AMP =  0x00000000 
+[RPC] gain_max  =  0x00000000 ,gain_min    =  0x00000000 
+[RPC] gain_prev =  0x00000000 ,gain_rise   =  0x00000000 
+[RPC] gain_drop =  0x00000000 ,gain_abrupt =  0x00000000 
+
+ [RPC] judge_sample =  0x00000000 
+ontinuousMemoryMesg:1086 AUTH_IO[HDMI  0x00000100]
+CQALLOC fd:16 si[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFOze:4 ptr:0x4da4b[AO][HPT]  0x660
+pli_allocCo00000003  0x00000000  0x00000000 
+[HDMI AUTO]
+
+============[AO][high priority task]===============
+============[AO][high priority task]end============
+[RPC][SPDIF] PCM( 0x00000101)
+ntinuousMemoryMe[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFOsg:1086 AUTH_IOC[AO][HPT]  0x00000006  0x00000000  0x00000000 
+[audio] AUDIO_CONFIG_CMD_VOLUME  0x00000000
+
+============[AO][high priority task]===============
+============[AO][high priority task]end============
+QALLOC fd:16 size:4 ptr:0x4da4b620
+[AbstractAP.cpp:2564:Init].SetAudioDolbyCompressMode(COMPRESS_LINEOUT)
+###### - script pParam: rss_file://./home_menu/skin4/scripts/HomeMenu_noDB.rss
+[OsdManagerTopView.cpp:modifyOSD:1936]:m_VOutCtrl->ConfigGraphicCanvas (VO_GRAPHIC_OSD...) 
+****wmm******Wfd[HDMI  0x00000101]
+DisplayAP.cpp:Ac[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFOtivate:267******[AO][HPT]  0x00000003  0x00000000  0x00000000 
+**
+
+============[AO][high priority task]===============
+============[AO][high pr[Dlna DMR] GDlniority task]end============
+MediaRendererAP [AO][HPT]  0x00000002  0x00000000  0x00000000 
+
+============[AO][high priority task]===============
+============[AO][high priority task]end============
+is over
+NetworkSet: 967 begin
+IN : /tmp/net
+Create /tmp/net Ok!!!
+NetworkSet: 1019 initialFlag = 0
+StopDevice: 4541 begin, iface = 0
+killNetStartThread: 1148 Reset state m_state, NETSET_ETH0_SHUTDOWN
+StopDhcp: 4651 begin
+stop_dhcp_client: 4621 begin, iface = 0
+stop_dhcp_client: 4645 end
+stop_dhcp_daemon: 4598 begin, iface = 0
+stop_dhcp_daemon: 4615 end
+StopDhcp: 4662 end
+StopDevice: 4592 end
+NetworkSet: 1038 initialFlag = 0
+goto_WFD_mode: 1429 begin
+set_net_mode: 6017 begin
+killNetStartThread: 1160 Reset state m_state, NETSET_WLAN0_GET_WPA_STATUS
+killNetStartThread: 1161 Reset state m_state, NETSET_WLAN0_SHUTDOWN
+killNetStartThread: 1162 Reset state m_state, NETSET_CONNECT_AP
+set_net_mode: 6037 cmd = ./wpa_cli -p/var/run/wpa_supplicant terminate
+cancelKeepaliveThread: 2137 begin
+cancelKeepaliveThread: 2144 end
+stopSoftAP: 1194 bigin
+killProcessFromPidFile: 5682 begin, file = /var/lock/hostapd_wlan1.pid
+killProcessFromPidFile: 5684 Could not find file
+killProcessFromPidFile: 5737 end, ret = -1
+stopSoftAP: 1196 end
+StopDhcp: 4651 begin
+stop_dhcp_client: 4621 begin, iface = 1
+stop_dhcp_client: 4645 end
+stop_dhcp_daemon: 4598 begin, iface = 1
+stop_dhcp_daemon: 4615 end
+StopDhcp: 4662 end
+StopDhcp: 4651 begin
+stop_dhcp_client: 4621 begin, iface = 4
+stop_dhcp_client: 4645 end
+stop_dhcp_daemon: 4598 begin, iface = 4
+stop_dhcp_daemon: 4615 end
+StopDhcp: 4662 end
+set_net_mode: 6052 cmd = /sbin/ifconfig br0 down
+set_net_mode: 6056 cmd = /usr/bin/brctl delbr br0
+set_net_mode: 6101 end, net mode = 2
+goto_WFD_mode: 1431 end ret = 0
+xCreateConnectioshmpool_ioctl: +
+n : /tmp/MediaPlshmpool_ioctl: +
+ayRequest
+finish mouse init  in DirectFBInit
+master
+(t=1024) virtual void DfbProcessAP::preActivate(): surface pool FREE = 0x01141000
+DG_DirectFB_resume: dfb->Resume() ...
+ create  ps2mouseEventThread $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+DG_DirectFB_resume: dfb->Resume() done
+(t=1024) virtual void DfbProcessAP::preActivate(): fifo(/tmp/dfbKbdFifo) is opened fifoFd = 38 
+(t=1024) void register_signal_child(): sigaction(SIGCHLD) done
+****wmm******WfdDisplayAP.cpp:Activate2:341********
+****wmm******WfdDisplayAP.cpp:Activate2:355********
+****wmm******WfdDisplayAP.cpp:register_signal_child_wfd:139********
+****wmm******WfdDisplayAP.cpp:register_signal_child_wfd:164********
+******wmm***1111*****WfdDisplayAP::Activate2()*******already launch wfd_dfb********
+******wmm********WfdDisplayAP::Activate2()*******already launch wfd_dfb********
+****wmm******WfdDisplayAP.cpp:Activate2:382********
+no private key file exists!!!!
+no device template file exists!!!!
+no devcert file exists. Create dummy one!!!!
+[Dlna DMR] GDlnaMediaRendererAP is Start!!!!!
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): key=7d.
+(t=1024) virtual DFBInputDeviceKeySymbol DfbProcessAP::Cmd_to_DfbSymbol(COMMAND_BUFFER*): +
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): send vkd keycode type 0x0000 to DFB..
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): not processed key 0x0000. send to abstractAP..
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): send key=7d to abstractAP..
+[AbstractAP.cpp:5582:ProcessKey].To set video_system=5, video_standard=1, saveToNandFlag=1 
+[AbstractAP.cpp:1169:ReloadTVSystemSetting] read from NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=3 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] read from NAND org-data !
+
+[checkNandTvSystem] DEBUG : Nand data =================== 1. tmpNandData 
+0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x00 0x00 
+0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x00 0x00 0x00 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+
+
+
+[checkNandTvSystem] DEBUG : read from NAND endian data =================== 3. endia Nand data 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x01 
+0x00 0x00 0x00 0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+
+
+
+[checkNandTvSystem] read from Nand is done !! 
+
+[AbstractAP.cpp:1171:ReloadTVSystemSetting] read from NAND END................ 
+[VoutUtil::ApplyVideoStandardSetup] Get VideoSystem=5,  Video standard=1 (from Setup database)! 
+
+		[VoutUtil.cpp:235,SetVideoStandard] A,  format3d = -1 
+		[VoutUtil.cpp:385,SetVideoStandard]  bUpdateHdmi = true 
+		[VoutUtil.cpp:386,SetVideoStandard]   hdmiSystem = 5 
+		[VoutUtil.cpp:391,SetVideoStandard] Turn Off HDMI 
+		[VoutUtil.cpp:404,SetVideoStandard] 1,  standard = 30 
+		[VoutUtil.cpp:405,SetVideoStandard] 2,    enProg = 1 
+		[VoutUtil.cpp:406,SetVideoStandard] 3,     enDIF = 1 
+		[VoutUtil.cpp:407,SetVideoStandard] 4, enCompRGB = 0 
+		[VoutUtil.cpp:408,SetVideoStandard] 5,   pedType = 1 
+		[VoutUtil.cpp:409,SetVideoStandard] 6,  dataInt0 = 4 
+		[VoutUtil.cpp:410,SetVideoStandard] 7,  dataInt1 = 0 
+[VoutUtil.cpp:141,SetTvSystem] Turn On VIDEO
+[VoutUtil.cpp:143,SetTvSystem] Turn On VIDEO, both HDMI and CVBS
+HDMI PHY ON
+m_ipaddr[0]=1124076042
+no private key file exists!!!!
+no device template file exists!!!!
+Something wrong when create devcert in the memory...
+[Dlna DMR] GDlnaMediaRendererAP is Start!!!!!
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): key=7d.
+(t=1024) virtual DFBInputDeviceKeySymbol DfbProcessAP::Cmd_to_DfbSymbol(COMMAND_BUFFER*): +
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): send vkd keycode type 0x0000 to DFB..
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): not processed key 0x0000. send to abstractAP..
+(t=1024) virtual int DfbProcessAP::ProcessKey(COMMAND_BUFFER*): send key=7d to abstractAP..
+[AbstractAP.cpp:5582:ProcessKey].To set video_system=5, video_standard=1, saveToNandFlag=1 
+[AbstractAP.cpp:1169:ReloadTVSystemSetting] read from NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=3 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] read from NAND org-data !
+
+[checkNandTvSystem] DEBUG : Nand data =================== 1. tmpNandData 
+0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x01 0x00 0x00 0x00 
+0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x00 0x00 0x00 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+
+
+
+[checkNandTvSystem] DEBUG : read from NAND endian data =================== 3. endia Nand data 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x01 
+0x00 0x00 0x00 0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 
+0x01 0x40 0x58 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+
+
+
+[checkNandTvSystem] read from Nand is done !! 
+
+[AbstractAP.cpp:1171:ReloadTVSystemSetting] read from NAND END................ 
+[VoutUtil::ApplyVideoStandardSetup] Get VideoSystem=5,  Video standard=1 (from Setup database)! 
+
+		[VoutUtil.cpp:235,SetVideoStandard] A,  format3d = -1 
+		[VoutUtil.cpp:385,SetVideoStandard]  bUpdateHdmi = true 
+		[VoutUtil.cpp:386,SetVideoStandard]   hdmiSystem = 5 
+		[VoutUtil.cpp:391,SetVideoStandard] Turn Off HDMI 
+		[VoutUtil.cpp:404,SetVideoStandard] 1,  standard = 30 
+		[VoutUtil.cpp:405,SetVideoStandard] 2,    enProg = 1 
+		[VoutUtil.cpp:406,SetVideoStandard] 3,     enDIF = 1 
+		[VoutUtil.cpp:407,SetVideoStandard] 4, enCompRGB = 0 
+		[VoutUtil.cpp:408,SetVideoStandard] 5,   pedType = 1 
+		[VoutUtil.cpp:409,SetVideoStandard] 6,  dataInt0 = 4 
+		[VoutUtil.cpp:410,SetVideoStandard] 7,  dataInt1 = 0 
+[VoutUtil.cpp:141,SetTvSystem] Turn On VIDEO
+[VoutUtil.cpp:143,SetTvSystem] Turn On VIDEO, both HDMI and CVBS
+HDMI PHY ON
+m_ipaddr[0]=1124076042
+kkkkkkkk cp web page!!!
+Depth:	0
+Bksv:	7D 22 32 DA 17 
+[HDMI]: DeviceCount=0, do not save Ksvlist
+kkkkkkkk cp web page!!!
+##########parameter:btype###########
+##########paramvalue:100B###########
+
+
+======================>[RPC][AO] HDMI Freq 148 [FULL HD]
+
+[AO][raw config:HDMI(0),SPDIF(0)]
+[AO]SPDIF SELECTION: PCM FIFO[HDMI]: TURN ON [AO][HPT]  0x00000000  0x00000000  0x00000001 
+HDMI PHY for Jup
+============[AO][high priority task]===============
+============[AO][high priority task]end============
+iter/Saturn
+[VoutUtil.cpp:147,SetTvSystem] Turn On VIDEO, both HDMI and CVBS OK
+
+
+
+[AbstractAP.cpp:1184:ReloadTVSystemSetting] saveTvSystemToNand =1
+[AbstractAP.cpp:1189:ReloadTVSystemSetting] compare current TV system & Nand data , result = -29 
+[AbstractAP.cpp:1196:ReloadTVSystemSetting] write to NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=2 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem]: start to update to NAND.... 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ORG ===================
+0x00 0x00 0x00 0x00 0x1e 0x00 0x00 0x00 0x01 0x01 0x00 0x00 0x01 0x00 0x00 0x00 
+0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x00 0x00 0x00 
+0x01 0x40 0xffffffa8 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[checkNandTvSystem] write org-data to file = /tmp/video_rpc_org.bin 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ENDIAN ===================
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x1e 0x01 0x01 0x00 0x00 0x00 0x00 0x00 0x01 
+0x00 0x00 0x00 0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 
+0x01 0x40 0xffffffa8 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[common.cpp:3014:checkNandTvSystem].cmd=tar -cf /tmp/000BootParam.tar -C /tmp video_rpc.bin video_rpc_org.bin 
+[common.cpp:3022:checkNandTvSystem] can't find file=/tmp/000BootParam.tar
+[checkNandTvSystem]: after Update to NAND. isTheSame=0  (count=0)--- END! 
+[AbstractAP.cpp:1198:ReloadTVSystemSetting] write to NAND END................ 
+[AbstractAP.cpp:1627:SelectTVSystem].HDMI 1.*pTVSys=5,*pTVStandard=1
+[AbstractAP.cpp:1789:DisplayCurrTvSystem].TVSys=5,TVStandard=1
+******wmm*******str=./Resource/(null) not exist*********
+org change count = 216 ,  total change count = 224 
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+[I2C0] i2c speed changed to 50 KHz
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]: HDMI_Device=1 => HDMI Device
+[HDMI]: File /tmp/edid.bin is same, no need to save again.
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD
+
+======================>[RPC][AO] HDMI Freq 148 [FULL HD]
+
+_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+[HDMI]: TURN ON HDMI PHY for Jupiter/Saturn
+[VoutUtil.cpp:147,SetTvSystem] Turn On VIDEO, both HDMI and CVBS OK
+
+
+
+[AbstractAP.cpp:1184:ReloadTVSystemSetting] saveTvSystemToNand =1
+[AbstractAP.cpp:1189:ReloadTVSystemSetting] compare current TV system & Nand data , result = -29 
+[AbstractAP.cpp:1196:ReloadTVSystemSetting] write to NAND START................ 
+
+
+
+[checkNandTvSystem] Enter..........UPDATE_NAND_TYPE=2 
+
+[checkNandTvSystem] orgNandPath=/tmp/video_rpc_org.bin 
+
+[checkNandTvSystem]: start to update to NAND.... 
+
+[checkNandTvSystem] DEBUG : write to NAND data : ORG ===================
+0x00 0x00 0x00 0x00 0x1e 0x00 0x00 0x00 0x01 0x01 0x00 0x00 0x01 0x00 0x00 0x00 
+0x04 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x03 0x00 0x00 0x00 
+0x01 0x40 0xffffffa8 0x00 0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[checkNandTvSystem] write org-data to file = /tmp/video_rdo_page_fault() #2: sending SIGSEGV to MAIN for invalid read access from
+20000008 (epc == 008fd860, ra == 008f57ec)
+pc_org.bin 
+
+[current context: 4b4 
+checkNandTvSystedvr_asid: 0x90
+m] DEBUG : write########## User stack address: 8c430000 
+ to NAND data : ENDIAN ===================
+0x00Page flags: 61000074, index: 523420, count: 0, mapcount: 0 
+ 0x00 0x00 0x00 sending signal: 11 
+0x00 0x00 0x00 0Call Trace:x1e 0x01 0x01 0x
+00 0x00 0x00 0x0 [<80148c00>] 0 0x00 0x01 
+0xforce_sig_info+0x50/0x15c
+00 0x00 0x00 0x0 [<801237dc>] 4 0x00 0x00 0x00do_page_fault+0x3ec/0x480
+ 0x00 0x00 0x00  [<802af58c>] 0x00 0x01 0x00 0tty_write+0x3c8/0x404
+x00 0x00 0x03 
+ [<80197114>] 0x01 0x40 0xffffvfs_write+0xb0/0x144
+ffa8 0x00 0x00 0 [<8011d740>] x00 0x00 0x00 0xdo_gettimeofday+0x74/0x148
+00 0x00 0x00 0x0 [<80123e1c>] 1 0x00 0x00 0x00tlb_do_page_fault_0+0xf4/0xfc
+ 0x00 
+0x00 0x0
+0 0x00 0x00 0x00do_page_fault() #2: sending SIGSEGV to MAIN for invalid read access from
+20000008 (epc == 008fd860, ra == 008f57ec)
+ 0x00 0x00 0x00 0x00 0x00 0x00 0x00 
+[common.cpp:3014:checkNandcurrent context: 4b4 
+TvSystem].cmd=tadvr_asid: 0x90
+r -cf /tmp/000Bo########## User stack address: 8c430000 
+otParam.tar -C /Page flags: 61000074, index: 523420, count: 0, mapcount: 0 
+tmp video_rpc.bisending signal: 11 
+n video_rpc_org.Call Trace:bin 
+[common.cp
+p:3022:checkNand [<80148c00>] TvSystem] can't find file=/tmp/0force_sig_info+0x50/0x15c
+00BootParam.tar [<801237dc>] 
+[checkNandTvSysdo_page_fault+0x3ec/0x480
+tem]: after Update to NAND. isTheSame=0  (count=0)--- END! 
+[Ab [<802af58c>] stractAP.cpp:119tty_write+0x3c8/0x404
+8:ReloadTVSystem [<80197114>] Setting] write tvfs_write+0xb0/0x144
+o NAND END...... [<8011d740>] .......... 
+[Abdo_gettimeofday+0x74/0x148
+stractAP.cpp:162 [<801b5acc>] 7:SelectTVSystemsys_ioctl+0x30/0x94
+].HDMI 1.*pTVSys=5,*pTVStandard=1
+[AbstractAP.cpp:1789:DisplayCurrTvSystem].TVSys=5,TVStandard= [<8013e318>] 1
+(!) [  564:  sys_gettimeofday+0x2c/0xbc
+  0.000] --> Cau [<80123e1c>] ght signal 11 (atlb_do_page_fault_0+0xf4/0xfc
+t 0x20000008, in [<801b5a9c>] valid address) <sys_ioctl+0x0/0x94
+--
+
+Depth:	0
+Bksv:	7D 22 32 DA 17 
+[HDMI]: DeviceCount=0, do not save Ksvlist
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+[HDMI]: A5: HDCP_ChkRi() abort, Ri not ready. t=1262304017272
+HDMI_HDCP_KOWR     0x2a
+HDMI_HDCP_KOWRSE   0x5121fb
+HDMI_HDCP_OWR      0x4201fe
+[HDMI]: HDMI HDCP A5 HDCP_ChkRi() fails t=1262304017273
+
+[HDMI]: HDCP_XMT_AUTH_FAIL t=017.273
+
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+[I2C0] i2c speed changed to 50 KHz
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]:*******The file /usr/local/etc/aei/user/sbemib_user is not exist!!!***keyword****
+[HDMI]: HDMI_Device=1 => HDMI Device
+[HDMI]: File /tmp/edid.bin is same, no need to save again.
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+Depth:	0
+Bksv:	7D 22 32 DA 17 
+[HDMI]: DeviceCount=0, do not save Ksvlist
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+DMR_MicroStack.c Invoke: DMR_ConnectionManager_GetProtocolInfo();
+DMR_MicroStack.c unescaped_Sink:http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_MED,http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_LRG,http-get:*:image/png:DLNA.ORG_PN=PNG_LRG,http-get:*:audio/L16;rate=44100;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=44100;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=1:DLNA.ORG_PN=LPCM,http-get:*:audio/L16;rate=48000;channels=2:DLNA.ORG_PN=LPCM,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMABASE,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAFULL,http-get:*:audio/x-ms-wma:DLNA.ORG_PN=WMAPRO,http-get:*:audio/vnd.dlna.adts:DLNA.ORG_PN=AAC_ADTS_320,http-get:*:audio/mp4:DLNA.ORG_PN=AAC_ISO_320,http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_FLAGS=9D100000000000000000000000000000,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_NTSC,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_PS_PAL,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_NA_T,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_SD_EU_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_SD_EU_ISO,http-get:*:video/mp4:DLNA.ORG_PN=AVC_MP4_BL_CIF15_AAC_520,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_NA_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_NA_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_HD_KO_T,http-get:*:video/mpeg:DLNA.ORG_PN=MPEG_TS_HD_KO_ISO,http-get:*:video/vnd.dlna.mpeg-tts:DLNA.ORG_PN=MPEG_TS_JP_T,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVHIGH_PRO,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_BASE,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_FULL,http-get:*:video/x-ms-wmv:DLNA.ORG_PN=WMVMED_PRO,http-get:*:audio/mpegurl:*,http-get:*:audio/wav:*,http-get:*:audio/l16:*,http-get:*:audio/mp3:*,http-get:*:audio/mpeg:*,http-get:*:audio/x-ms-wma:*,http-get:*:audio/wma:*,http-get:*:audio/vnd.dlna.adts:*,http-get:*:audio/mp4:*,http-get:*:audio/mpeg3:*,http-get:*:audio/x-aiff:*,http-get:*:audio/x-flac:*,http-get:*:audio/x-ape:*,http-get:*:audio/x-matroska:*,http-get:*:application/ogg:*,http-get:*:video/mpeg:*,http-get:*:video/x-ms-wmv:*,http-get:*:video/x-ms-asf:*,http-get:*:video/x-ms-avi:*,http-get:*:video/x-msvideo:*,http-get:*:video/mpeg4:*,http-get:*:video/avi:*,http-get:*:video/h264:*,http-get:*:video/mp4:*,http-get:*:video/mp4v-es:*,http-get:*:video/3gpp:*,http-get:*:video/flv:*,http-get:*:video/x-matroska:*,http-get:*:video/quicktime:*,http-get:*:application/x-ndsvgdrm:*,http-get:*:application/vnd.rn-realmedia:*,http-get:*:image/jpeg:*,http-get:*:image/png:*,http-get:*:image/tiff:*,http-get:*:image/gif:*
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@@@WT: /tmp/aei_wfd_dfb_rtc NOT existed: NOT READY TO CONNECT... @@@
+@

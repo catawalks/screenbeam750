@@ -15,9 +15,12 @@ These carry **no personal data**. Your unit's own audio/video firmware is taken 
 install time (by `install.sh` on the unit, or by `make_unit_set.py` from its backup), so the images are
 the same for every unit.
 
-**`kernel-123`, updated 2026-12-23:** `opt_image.bin` was replaced (one file changed: the dashboard no
-longer loses the keyboard and spins when the console is hung up at boot), and `table_block.bin` was
-added. If you installed the earlier image, update `/opt/sbdash/bin/sbfb` or reinstall.
+**`kernel-123`, updated 2026-12-23 (twice the same day):** `opt_image.bin` was replaced. One file
+changed, the dashboard `sbfb`: when the HDMI console is hung up at boot it no longer loses the keyboard
+(Enter gives a shell again) or uses a full CPU. The first update fixed the classic dashboard, the
+second the photo-frame mode too. `table_block.bin` was added. Current `opt_image.bin` SHA-1:
+`2c3fb10a2d7771ec43ea4fb4a0d3f3295eb30eed`. If you installed an earlier image, reinstall or replace
+`/opt/sbdash/bin/sbfb` and run `optcheck update`.
 
 ## Verify before you flash
 After downloading, check the sums against `SHA1SUMS`:

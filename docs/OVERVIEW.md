@@ -54,8 +54,10 @@ Core pieces:
   catcher's retry of a lost character have not been exercised on a full run.
 - The `/opt` image was rebuilt after that run with one changed file: the dashboard (`sbfb`) now recovers
   when the HDMI console is hung up at boot. With the earlier image no key reached the dashboard and it
-  used a full CPU. The fixed binary was installed on the test unit by hand and checked across a restart
-  (idle); a complete install from the rebuilt image has not been run.
+  used a full CPU. The classic-dashboard fix was installed on the test unit by hand and checked across a
+  restart (idle, Enter gives a shell). The photo-frame mode needed the same fix; that one was tested on
+  another unit by hanging its console up on purpose (the dashboard recovered and kept running), not
+  with a key press. A complete install from the rebuilt image has not been run.
 - Known **not yet** exercised as written here: the serial kernel-loader recovery path on a truly dead flash;
   and the automatic Wi-Fi-driver reload inside the restore script (no stall has triggered it since
   the transfer sizes were reduced). Treat these as plausible-but-unproven and keep your backup.

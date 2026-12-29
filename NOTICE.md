@@ -20,6 +20,13 @@ are licensed under **GPL-2.0**. Therefore:
 If you publish a Release with the kernel binary, make sure the corresponding kernel source is
 reachable from it to stay GPL-compliant.
 
+## Mainline kernel port — GPL-2.0
+The files under `mainline/tree/`, the device tree `mainline/rtd1185-sbwd100b.dts` and the changes
+`mainline/apply.sh` makes to kernel files are written for or derived from the Linux kernel and are
+**GPL-2.0**. No mainline kernel binary is published; anyone who distributes one must make the
+corresponding source (kernel 6.18.71 plus this folder) available with it. The firmware files
+`mainline/fetch.sh` downloads belong to the linux-firmware collection and keep their own licences.
+
 ## Firmware and the image key
 - The audio and video **firmware blocks are never redistributed** by this project. Each unit's own
   firmware is read from that unit's flash at install time and never leaves the owner's hands. The

@@ -1,0 +1,46 @@
+#!/bin/sh
+# Milestone-1 test init: report, then a shell on the serial console.
+# "exit" from the shell panics the kernel on purpose: panic=5 restarts the unit
+# into its NAND kernel. "reboot -f" does the same at once.
+B=/bin/busybox
+$B mount -t proc proc /proc
+$B mount -t sysfs sys /sys
+$B mount -t devtmpfs dev /dev
+$B --install -s /bin
+# kexec-run.ps1 -PreJump arms the MISC watchdog before the jump; a kernel that got here is alive
+# (80 s). The kernel's watchdog driver takes it over and feeds it from then on.
+echo "SBML-WDOG $(devmem 0x1801b530 32)"
+echo "SBML-USERSPACE-UP"
+uname -a
+cat /proc/cpuinfo
+head -4 /proc/meminfo
+cat /proc/iomem
+cat /proc/cmdline
+mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
+# /opt: a copy in RAM of the YAFFS2 file system on NAND (the NAND driver is read-only)
+(
+  i=0; while ! grep -q '"data"' /proc/mtd 2>/dev/null && [ $i -lt 10 ]; do sleep 1; i=$((i+1)); done
+  D=$(sed -n 's/^mtd\([0-9]*\):.*"data"$/\1/p' /proc/mtd)
+  if [ -n "$D" ]; then
+    mount -t tmpfs -o size=96m tmpfs /opt
+    if sbyaffs extract /dev/mtd${D}ro /opt 2>/tmp/sbyaffs.log; then echo "SBML-OPT ok: $(tail -1 /tmp/sbyaffs.log)"; else echo "SBML-OPT failed"; fi
+  else
+    echo "SBML-OPT no data partition"
+  fi
+) &
+# network, when the private overlay is in the image (build.sh)
+if [ -x /usr/sbin/wpa_supplicant ]; then
+(
+  i=0; while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done
+  [ -e /sys/class/net/wlan0 ] || { echo "SBML-NET no wlan0"; exit; }
+  ifconfig lo 127.0.0.1 up; ifconfig wlan0 up
+  /usr/sbin/wpa_supplicant -B -Dwext -iwlan0 -c /etc/wpa_supplicant.conf >/tmp/wpa.log 2>&1
+  udhcpc -n -t 15 -i wlan0 -s /usr/share/udhcpc/default.script >/tmp/dhcp.log 2>&1
+  echo "SBML-NET $(ifconfig wlan0 | grep -o 'inet addr:[0-9.]*')"
+  /usr/sbin/dropbearmulti dropbear -p 22 -r /etc/dropbear/hk_ed25519 >/tmp/dropbear.log 2>&1
+) &
+fi
+date
+cat /proc/interrupts
+echo "SBML-SHELL"
+exec sh

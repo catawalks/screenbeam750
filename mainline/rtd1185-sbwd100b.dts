@@ -1,0 +1,297 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Actiontec ScreenBeam 750 (SBWD100B) - Realtek RTD1185 "Jupiter", MIPS 24K.
+ *
+ * Milestone 1: CPU, memory, MISC timer tick, serial console.
+ * Restart goes through the MISC watchdog from the board file. Every address here comes from the vendor
+ * 2.6.12 tree (include/asm-mips/mach-venus/venus.h, serial.h) or from the
+ * running unit (/proc/iomem, boot log).
+ */
+/dts-v1/;
+
+/ {
+	compatible = "actiontec,sbwd100b", "realtek,rtd1185";
+	model = "Actiontec ScreenBeam 750 (SBWD100B)";
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	chosen {
+		bootargs = "console=tty0 console=ttyS0,115200n8 earlycon";
+		stdout-path = "serial0:115200n8";
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "mips,mips24Kc";
+			reg = <0>;
+			clocks = <&cpu_clk>;
+		};
+	};
+
+	/* vendor kernel measures 499.51 MHz against the 27 MHz timer: 27 MHz x 18.5 */
+	cpu_clk: clock-cpu {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <499500000>;
+	};
+
+	osc27m: clock-27m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <27000000>;
+	};
+
+	cpuintc: interrupt-controller {
+		compatible = "mti,cpu-interrupt-controller";
+		#address-cells = <0>;
+		#interrupt-cells = <1>;
+		interrupt-controller;
+	};
+
+	/*
+	 * 256 MB DDR3. 0x01b00000-0x01ffffff belongs to the audio/video
+	 * firmware (their code, heaps and the RPC rings at 0x01ffe000) and is
+	 * not given to Linux at all.
+	 */
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00000000 0x01b00000>,
+		      <0x02000000 0x0e000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		/* bootcode environment and the words the firmware shares at 0xd0-0xdb */
+		bootinfo@0 {
+			reg = <0x00000000 0x00100000>;
+		};
+
+		/* buffers for the video firmware, handed out through /proc/vpool */
+		vpool_mem: vpool@7000000 {
+			/* five 16 MB blocks: what sbplay asks vpool.ko for */
+			reg = <0x07000000 0x05000000>;
+			no-map;
+		};
+
+		/* surfaces of the 2D engine: two 16 MB blocks, see /proc/sbmem */
+		se_mem: se-surfaces@c000000 {
+			reg = <0x0c000000 0x02000000>;
+			no-map;
+		};
+
+		/* frame (1280x720x4), the firmware's SD mixer buffer, one parameter page */
+		display_mem: framebuffer@e000000 {
+			reg = <0x0e000000 0x00800000>;
+			no-map;
+		};
+	};
+
+	display {
+		compatible = "realtek,rtd1185-fb";
+		memory-region = <&display_mem>;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+		interrupt-parent = <&cpuintc>;
+
+		/*
+		 * NAND controller, Hynix H27U2G8F2C (256 MB, 2048 blocks of
+		 * 128 KB). The driver is read-only unless a block window is
+		 * given on the command line (rtd1185_nand.wr_first/wr_last).
+		 * Partitions are the unit's table v5 (YAFFS_OPT.md); the whole
+		 * chip stays mtd0. "data" is the only one not marked read-only.
+		 */
+		nand@18010000 {
+			compatible = "realtek,rtd1185-nand";
+			reg = <0x18010000 0x400>;
+
+			partitions {
+				compatible = "fixed-partitions";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				partition@0 {
+					label = "boot";
+					reg = <0x00000000 0x02000000>;
+					read-only;
+				};
+
+				/*
+				 * Blocks 256-1823. Until 2026-12-24 blocks 256-447 were a
+				 * partition "mc" (media-center image) and "data" began at
+				 * block 448; the layout marker in block 255 tells the two
+				 * apart (SBLAYOUT7 = this one).
+				 */
+				partition@2000000 {
+					label = "data";
+					reg = <0x02000000 0x0c400000>;
+				};
+
+				partition@e400000 {
+					label = "rest";
+					reg = <0x0e400000 0x01c00000>;
+					read-only;
+				};
+			};
+		};
+
+		/*
+		 * USB 2.0 host: Synopsys EHCI with an OHCI companion, both on CPU
+		 * line IP2. The two PHYs are programmed through the EHCI vendor
+		 * registers and the wrapper block at 0x18013800.
+		 */
+		usb@18013000 {
+			compatible = "generic-ehci";
+			reg = <0x18013000 0x100>;
+			interrupts = <2>;
+			phys = <&usbphy>;
+		};
+
+		usb@18013400 {
+			compatible = "generic-ohci";
+			reg = <0x18013400 0x100>;
+			interrupts = <2>;
+			phys = <&usbphy>;
+		};
+
+		usbphy: usb-phy@18013800 {
+			compatible = "realtek,rtd1185-usb2phy";
+			reg = <0x18013800 0x48>, <0x18013090 0x18>;
+			#phy-cells = <0>;
+		};
+
+		/*
+		 * MISC block interrupt status: UARTs, I2C, GPIO, RTC, IR and
+		 * CEC share CPU line IP3. Cells: bit number in MIS_ISR.
+		 */
+		misc_intc: interrupt-controller@1801b008 {
+			compatible = "realtek,rtd1185-misc-intc";
+			reg = <0x1801b008 0x8>;
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			interrupts = <3>;
+		};
+
+		/* MISC block UART0: 16550 registers on 32-bit words */
+		uart0: serial@1801b200 {
+			compatible = "ns16550a";
+			reg = <0x1801b200 0x20>;
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			clock-frequency = <27000000>;
+			interrupt-parent = <&misc_intc>;
+			interrupts = <2>;
+			no-loopback-test;
+		};
+
+		/*
+		 * GPIO: four banks of 32. Per bank a direction register
+		 * (1 = output), an output and an input register.
+		 */
+		gpio0: gpio@1801b100 {
+			compatible = "wd,mbl-gpio";
+			reg = <0x1801b120 0x4>, <0x1801b110 0x4>, <0x1801b100 0x4>;
+			reg-names = "dat", "set", "dirout";
+			gpio-controller;
+			#gpio-cells = <2>;
+		};
+
+		gpio1: gpio@1801b104 {
+			compatible = "wd,mbl-gpio";
+			reg = <0x1801b124 0x4>, <0x1801b114 0x4>, <0x1801b104 0x4>;
+			reg-names = "dat", "set", "dirout";
+			gpio-controller;
+			#gpio-cells = <2>;
+		};
+
+		gpio2: gpio@1801b108 {
+			compatible = "wd,mbl-gpio";
+			reg = <0x1801b128 0x4>, <0x1801b118 0x4>, <0x1801b108 0x4>;
+			reg-names = "dat", "set", "dirout";
+			gpio-controller;
+			#gpio-cells = <2>;
+		};
+
+		gpio3: gpio@1801b10c {
+			compatible = "wd,mbl-gpio";
+			reg = <0x1801b12c 0x4>, <0x1801b11c 0x4>, <0x1801b10c 0x4>;
+			reg-names = "dat", "set", "dirout";
+			gpio-controller;
+			#gpio-cells = <2>;
+		};
+
+		/* I2C: two Synopsys DesignWare controllers on the 27 MHz clock */
+		i2c0: i2c@1801b300 {
+			compatible = "snps,designware-i2c";
+			reg = <0x1801b300 0x100>;
+			interrupt-parent = <&misc_intc>;
+			interrupts = <4>;
+			clocks = <&osc27m>;
+			clock-frequency = <100000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+		};
+
+		i2c1: i2c@1801bb00 {
+			compatible = "snps,designware-i2c";
+			reg = <0x1801bb00 0x100>;
+			interrupt-parent = <&misc_intc>;
+			interrupts = <26>;
+			clocks = <&osc27m>;
+			clock-frequency = <100000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+		};
+
+		/* Watchdog (80 s); its expiry is also the restart */
+		watchdog@1801b530 {
+			compatible = "realtek,rtd1185-wdt";
+			reg = <0x1801b530 0x8>;
+		};
+
+		/* 2D engine ("SE"): command queue 0 */
+		se@1800c000 {
+			compatible = "realtek,rtd1185-se";
+			reg = <0x1800c000 0x500>;
+			memory-region = <&se_mem>;
+		};
+
+		/*
+		 * SB2 block: the interrupt flags between the system CPU and the
+		 * audio/video CPUs. Line IP5 is shared with the SB2 and RBUS
+		 * error interrupts and the 2D engine.
+		 */
+		rpc@1801a104 {
+			compatible = "realtek,rtd1185-rpc";
+			reg = <0x1801a104 0x8>;
+			interrupts = <5>;
+			memory-region = <&vpool_mem>;
+		};
+
+		/*
+		 * MISC timers (27 MHz). Timer 2 is the tick; its interrupt is
+		 * on CPU line IP6 and is acknowledged in MIS_ISR (second reg).
+		 */
+		timer@1801b500 {
+			compatible = "realtek,rtd1185-timer";
+			reg = <0x1801b500 0x30>, <0x1801b00c 0x4>;
+			interrupts = <6>;
+			clocks = <&osc27m>;
+		};
+	};
+};

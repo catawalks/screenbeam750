@@ -1,0 +1,39 @@
+#!/bin/sh
+# sbflashk [--spare] <table_block.bin> <kernel_block.bin>  - write a kernel block set from the MAINLINE system.
+# Table to NAND block 128, kernel to blocks 129-180 (the #105 layout; firmware blocks untouched).
+# --spare: write the SPARE copy instead - table to block 204, kernel to 205-254 (at most 50 blocks:
+#   the part of the kernel file after that must be 0xff). The spare copy is what the vendor rescue
+#   Linux (TAB at the boot banner, BOOT_RECOVERY.md) can copy back into the kernel slot without a
+#   USB stick. Keep a kernel there that is known to start.
+# Uses the driver's SECOND write window (wr2), so a mounted UBI keeps its own window.
+# Both files are checked for size first; every page is read back by sbnandtest, and the SHA-1 of
+# what is on the chip is printed next to that of the files.
+TB=128; KB=129; KL=180; KN=52
+if [ "$1" = --spare ]; then TB=204; KB=205; KL=254; KN=50; shift; fi
+T=$1; K=$2; P=/sys/module/rtd1185_nand/parameters
+[ -f "$T" ] && [ -f "$K" ] || { echo "usage: sbflashk [--spare] <table_block.bin> <kernel_block.bin>"; exit 1; }
+[ -e $P/wr2_last ] || { echo "sbflashk: this kernel has no second write window"; exit 1; }
+ts=$(stat -c %s "$T"); ks=$(stat -c %s "$K")
+[ "$ts" -le 131072 ] && [ "$ks" -le 6815744 ] || { echo "sbflashk: table > 1 block or kernel > 52 blocks"; exit 1; }
+KF=$K
+if [ $KN = 50 ]; then
+  KF=/tmp/sbflashk.k; head -c 6553600 "$K" > $KF
+  [ "$(tail -c +6553601 "$K" | tr -d '\377' | wc -c)" = 0 ] || { echo "sbflashk: the kernel does not fit 50 blocks"; rm -f $KF; exit 1; }
+  ks=$(stat -c %s $KF)
+fi
+echo $TB > $P/wr2_first; echo $KL > $P/wr2_last
+rc=0
+sbnandtest /dev/mtd0 put $TB $TB "$T" || rc=1
+[ $rc = 0 ] && { sbnandtest /dev/mtd0 put $KB $KL "$KF" || rc=1; }
+echo 0 > $P/wr2_last; echo 0 > $P/wr2_first
+a=$(dd if=/dev/mtd0ro bs=131072 skip=$TB count=1 2>/dev/null | head -c $ts | sha1sum | cut -c1-40)
+b=$(dd if=/dev/mtd0ro bs=131072 skip=$KB count=$KN 2>/dev/null | head -c $ks | sha1sum | cut -c1-40)
+ft=$(sha1sum < "$T" | cut -c1-40); fk=$(sha1sum < "$KF" | cut -c1-40)
+[ "$KF" = "$K" ] || rm -f $KF
+echo "table  on chip $a  file $ft"
+echo "kernel on chip $b  file $fk"
+if [ $rc = 0 ] && [ "$a" = "$ft" ] && [ "$b" = "$fk" ]; then
+  echo FLASH-VERIFIED-OK
+else
+  echo "FLASH-FAILED: do not restart; run it again"; exit 2
+fi

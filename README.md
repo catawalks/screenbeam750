@@ -62,7 +62,15 @@ scripts/
   flash/              backup, build per-unit set, flash, restore-to-stock
   build/              kernel/initramfs/opt build scripts (reference; see BUILD.md)
   tools/              HDMI frame grab and other host helpers
+media-center/         the parked work on the vendor's media player
+mainline/             a mainline Linux 6.18 port for this board: source only, no installer (see its README)
 ```
+
+## Mainline kernel (experimental, source only)
+[`mainline/`](mainline/README.md) holds a port of **Linux 6.18** to this board: our drivers, the device
+tree, the kernel configuration and the build scripts. It runs on the author's unit from NAND with
+`/opt` on UBIFS. It is **not** part of the golden install and has no installer: it is there for people
+who can build a kernel and test it from RAM.
 
 ## Status
 This is research on obsolete hardware, shared so others can do the same to their own unit. The golden

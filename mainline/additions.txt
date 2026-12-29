@@ -1,0 +1,90 @@
+=== makefile arch/mips/generic/Makefile BOARD_REALTEK_RTD1185
+obj-$(CONFIG_BOARD_REALTEK_RTD1185)	+= board-rtd1185.o
+=== kconfig arch/mips/generic/Kconfig BOARD_REALTEK_RTD1185 config VIRT_BOARD_RANCHU
+config BOARD_REALTEK_RTD1185
+	bool "Support Realtek RTD1185 (Jupiter) boards"
+	help
+	  Enable this for boards built on the Realtek RTD1185 media SoC,
+	  such as the Actiontec ScreenBeam 750. The bootcode leaves the CP0
+	  counter stopped; this starts it.
+=== makefile drivers/clocksource/Makefile RTD1185_TIMER
+obj-$(CONFIG_RTD1185_TIMER)	+= timer-rtd1185.o
+=== kconfig drivers/clocksource/Kconfig RTD1185_TIMER endmenu
+config RTD1185_TIMER
+	bool "Realtek RTD1185 MISC timer"
+	depends on MIPS || COMPILE_TEST
+	select TIMER_OF
+	help
+	  Tick from timer 2 of the MISC block of the Realtek RTD1185
+	  (Jupiter) SoC, whose CP0 timer interrupt is not connected.
+=== makefile drivers/irqchip/Makefile RTD1185_MISC_IRQ
+obj-$(CONFIG_RTD1185_MISC_IRQ)	+= irq-rtd1185-misc.o
+=== kconfig drivers/irqchip/Kconfig RTD1185_MISC_IRQ endmenu
+config RTD1185_MISC_IRQ
+	bool "Realtek RTD1185 MISC interrupt status"
+	depends on MIPS || COMPILE_TEST
+	select IRQ_DOMAIN
+	help
+	  Demultiplexes the MISC block interrupts (UART, I2C, GPIO, RTC)
+	  of the Realtek RTD1185 (Jupiter) SoC.
+=== makefile drivers/mtd/nand/Makefile MTD_RTD1185_NAND
+obj-$(CONFIG_MTD_RTD1185_NAND)	+= rtd1185_nand.o
+=== kconfig drivers/mtd/nand/Kconfig MTD_RTD1185_NAND endmenu
+config MTD_RTD1185_NAND
+	tristate "Realtek RTD1185 NAND controller"
+	depends on MIPS || COMPILE_TEST
+	help
+	  MTD driver for the NAND controller of the Realtek RTD1185
+	  (Jupiter) SoC, with the vendor bad-block remap table. Read-only
+	  unless a block window is given (rtd1185_nand.wr_first= /
+	  wr_last= on the command line or in /sys/module).
+=== makefile drivers/misc/Makefile RTD1185_RPC
+obj-$(CONFIG_RTD1185_RPC)	+= rtd1185-rpc.o
+=== kconfig drivers/misc/Kconfig RTD1185_RPC endmenu
+config RTD1185_RPC
+	bool "Realtek RTD1185 audio/video firmware calls"
+	depends on MIPS
+	help
+	  Kernel-side command channel to the audio and video firmware that
+	  runs on the other two CPUs of the Realtek RTD1185 (Jupiter) SoC.
+	  Needed by the framebuffer.
+=== makefile drivers/video/fbdev/Makefile FB_RTD1185
+obj-$(CONFIG_FB_RTD1185)	+= rtd1185fb.o
+=== kconfig drivers/video/fbdev/Kconfig FB_RTD1185 source "drivers/video/fbdev/omap/Kconfig"
+config FB_RTD1185
+	bool "Realtek RTD1185 framebuffer (video firmware OSD window)"
+	depends on FB=y && RTD1185_RPC
+	select FB_IOMEM_HELPERS
+	help
+	  Framebuffer on the HDMI output of the Realtek RTD1185 (Jupiter)
+	  SoC: an OSD window that the video firmware scans out.
+=== makefile drivers/misc/Makefile RTD1185_SE
+obj-$(CONFIG_RTD1185_SE)	+= rtd1185-se.o
+=== kconfig drivers/misc/Kconfig RTD1185_SE endmenu
+config RTD1185_SE
+	bool "Realtek RTD1185 2D engine (/dev/se0)"
+	depends on MIPS && PROC_FS
+	help
+	  Command queue of the 2D "streaming engine" of the Realtek RTD1185
+	  (Jupiter) SoC as /dev/se0, and /proc/sbmem listing contiguous
+	  memory for its surfaces.
+=== makefile drivers/watchdog/Makefile RTD1185_WDT
+obj-$(CONFIG_RTD1185_WDT)	+= rtd1185_wdt.o
+=== kconfig drivers/watchdog/Kconfig RTD1185_WDT endif # WATCHDOG
+config RTD1185_WDT
+	tristate "Realtek RTD1185 watchdog"
+	depends on MIPS || COMPILE_TEST
+	select WATCHDOG_CORE
+	help
+	  Watchdog of the MISC block of the Realtek RTD1185 (Jupiter) SoC,
+	  80 s. Also restarts the system.
+=== makefile drivers/phy/Makefile PHY_RTD1185_USB2
+obj-$(CONFIG_PHY_RTD1185_USB2)	+= phy-rtd1185-usb2.o
+=== kconfig drivers/phy/Kconfig PHY_RTD1185_USB2 endmenu
+config PHY_RTD1185_USB2
+	tristate "Realtek RTD1185 USB 2.0 PHY setup"
+	depends on MIPS || COMPILE_TEST
+	select GENERIC_PHY
+	help
+	  Programs the two USB 2.0 PHYs of the Realtek RTD1185 (Jupiter)
+	  SoC the way the vendor kernel of the ScreenBeam 750 does.
